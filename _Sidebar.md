@@ -1,9 +1,9 @@
-- [[Home]]
+**[ReVAS](https://github.com/lowvisionresearch/ReVAS/wiki)**
 - [[Setup]]
 - [[GUI Overview]]
 - [[Workflow]]
 
-# Modules
+**Modules**
 - [[Trim]]
 - [[Remove Stimulus]]
 - [[Gamma Correction]]
