@@ -12,5 +12,5 @@
 - [[Make Fine Reference Frame]]
 - [[Strip Analysis]]
 - [[Filtering]]
-- [[Re referencing]]
+- [[Re-Referencing]]
 - [[Saccade Detection]]
