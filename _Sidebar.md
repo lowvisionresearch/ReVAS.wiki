@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Setup]]
+- [[Setup & Installation]]
 - [[GUI Overview]]
 - [[Workflow]]
 
