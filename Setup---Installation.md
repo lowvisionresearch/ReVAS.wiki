@@ -1,6 +1,19 @@
 ## Installation of the standalone application
 Follow this option if you are not familiar with Matlab and want to use ReVAS as-is. Matlab installation not required. Provides a graphical user interface (GUI) and requires no code writing/handling.
-1. (TODO)
+1. Download the installation .zip file corresponding to your operating system.
+    - [Mac](https://drive.google.com/open?id=1fZUTs3JbYxpESrDPJ6w9CaaAuIdMvEbX)
+    - [Windows](https://drive.google.com/open?id=1FG4E3YFulRBR2iaq3m77sqbg0IDJIxhH)
+
+2. A ReVAS installer should appear in your downloads; open it and wait for the installer to load. You will be brought to the ReVAS Installer window.
+![](https://drive.google.com/uc?export=view&id=1Bmh0snvhsJWdH-Uyro2C4_Z5E1rIqzGN)
+
+3. Follow the instructions on the installer. If successful, your ReVAS tool should start downloading.
+![](https://drive.google.com/uc?export=view&id=1tv-QHNqwkgsRuP2GsJirwxdq2Z3Mgzgw)
+
+4. When the download is finished, you should see the following window.
+![](https://drive.google.com/uc?export=view&id=1ScksIDTDq5YjH5WK6GK5S9uK-jpkXt8M)
+
+5. To start up ReVAS, navigate to the folder where you installed ReVAS. From that folder, the path to the application should be `SELAB > application > ReVAS'. Double-click on the ReVAS application to launch the ReVAS tool.
 
 ## Downloading the files
 Follow this option if you want to download the files and experiment for your own purposes, but do not intend on contributing back features/improvements to our code base.
