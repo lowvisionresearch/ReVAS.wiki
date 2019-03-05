@@ -1,4 +1,4 @@
-[[Home]]
-[[Setup]]
-[[GUI Overview]]
-[[Workflow]]
+- [[Home]]
+- [[Setup]]
+- [[GUI Overview]]
+- [[Workflow]]
