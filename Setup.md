@@ -19,6 +19,13 @@ Follow this option if you are not familiar with Matlab and want to use ReVAS as-
 Follow this option if you want to download the files and experiment for your own purposes, but do not intend on contributing back features/improvements to our code base.
 1. Go to the [ReVAS repository GitHub page](https://github.com/lowvisionresearch/ReVAS) and press the green "Clone or download" button, followed by "Download ZIP".
 2. Open the files in [MATLAB](https://www.mathworks.com/products/matlab.html). This requires an installation of Matlab and a license to use Matlab. The university has licenses available for UC Berkeley affiliates, more information [here](https://software.berkeley.edu/matlab) and [here](https://www.mathworks.com/academia/tah-portal/berkeley-731130.html).
+    - During installation, you will have the option to select toolboxes to install. The following toolboxes may be helpful and/or required for developing with ReVAS:
+      - Curve Fitting Toolbox
+      - Image Processing Toolbox
+      - Optimization Toolbox
+      - Parallel Computing Toolbox
+      - Signal Processing Toolbox
+      - Statistics and Machine Learning Toolbox
 
 ## Cloning the repository
 Follow this option if you want to contribute back features/improvements to our code base, or if you want to use git to track your own changes.
