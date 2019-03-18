@@ -2,7 +2,7 @@
 
 Finds the location of the chosen stimulus at each video frame, and removes an area around the stimulus from each video frame.
 
-The locations of the stimulus in each video frame is saved into the same location as the original video, but with `_stimlocs` appended to the input file name, and it is saved as a `.mat` file type instead.
+The locations of the stimulus in each video frame is saved into the same location as the input video, but with `_stimlocs` appended to the input file name, and it is saved as a `.mat` file type instead.
 
 The produced version of the video with the stimulus removed is saved into the same location as the original video, but with `_nostim` appended to the input file name.
 
