@@ -2,7 +2,7 @@
 
 Trims away pixels from the edges of the video.
 
-The produced trimmed version of the video is saved into the same location as the original video, but with `_dwt` appended to the original file name.
+The produced trimmed version of the video is saved into the same location as the original video, but with `_dwt` appended to the input file name.
 
 ## Parameters
 The default values are shown as **`= val`** next to parameter names below.
