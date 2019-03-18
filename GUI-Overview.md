@@ -1,6 +1,6 @@
 ## Configuration Overview
 
-![](https://drive.google.com/uc?export=view&id=1coWp-VIQn5EjpYIxLAFvVsoDZdoWlLTp)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/config.jpg)
 
 1. Input Videos: Options for the type of input video.
     - Raw
@@ -23,7 +23,7 @@
 
 ## Execute Overview
 
-![](https://drive.google.com/uc?export=view&id=1JtmqPNkwFpS9_hM-E9WsXE6m2eNks_i0)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/execute.jpg)
 
 1. Message Window: Messages are displayed here. During execution, this screen should output “Execution in Progress…” Other messages should be displayed as well when appropriate, such as end of execution or any errors.
 
@@ -40,33 +40,33 @@
 
 To save a configuration, first make sure it is enabled. To do this, simply press the button to the right of the module’s name to toggle between “ENABLED” and “DISABLED”.
 
-![](https://drive.google.com/uc?export=view&id=1fXkNZ5LOmZbUItjRld1sxi63Vszd0686)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module1.png)
 
 Once the module is set to ENABLED, select the CONFIGURE button immediately to the right of the ENABLED button.
 
-![](https://drive.google.com/uc?export=view&id=1IAL7URXx-wxZyPGPOq8Sc9NK9gBE6Rb-)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module2.png)
 
 The screen below should pop up in a new window. Change the parameters of the selected module to your preferences (for information on what each configuration does, see each Module's page, accessible via the sidebar). To save these parameters, press the green SAVE button. Otherwise, press CANCEL.
 
-![](https://drive.google.com/uc?export=view&id=1v-ajWOyoLh0ysN_SuzggT08gFQ0EvGb1)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module3.png)
 
 After making all the necessary changes to each configuration, go to the Toolbar at the top of the Configuration Screen and select `File > Save Configurations`.
 
-![](https://drive.google.com/uc?export=view&id=1SgwcAGgTvgPL-U5u02uVAozSqwSH6FUF)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module4.png)
 
 Select a location to save your configurations. The default name will be set to `configurations.mat`; you may change the name if you wish. Press `Save` to save your configurations.
 
-![](https://drive.google.com/uc?export=view&id=1Nx3LnT_0PxE5cIUMM_SanuSJqbEMYVae)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module5.png)
 
 To load configurations, go to the Toolbar at the top of the Configuration Screen and select `File > Load Configurations`.
 
-![](https://drive.google.com/uc?export=view&id=1bKq8jox4jH94XN1RZlopEkrukxtTu6Zo)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module6.png)
 
 Select the `.mat` file that corresponds to the configuration file that was saved before, and press `Open`. The configurations should be loaded.
 
 2. Parallelization option: Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the yellow PARALLELIZATION button.
 
-![](https://drive.google.com/uc?export=view&id=1o1g-Xvak0A5In9Kj1uUsOAKN1we0J3_J)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module7.jpg)
 
 The Parallelization Options screen should pop up in a new window. There are two options: Multi-core Processing and GPU Computing. (**NOTE**: These options should only be selected if the computer has the capacity for them.)
 
@@ -75,6 +75,6 @@ The Parallelization Options screen should pop up in a new window. There are two 
 
 To select either option, simply check the box next to it. Press SAVE to confirm these changes, or press CANCEL to go back.
 
-![](https://drive.google.com/uc?export=view&id=1jzi1FzIAZZ77XG5jdQ7D2fRI6eExGqo0)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module8.png)
 
 After selecting these options, press EXECUTE to begin the analysis with Parallelization.
