@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=17WVCRLKqC2WVMshtbkO8XYuJUVmDh6MX)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/strip/strip.png)
 
 The Strip Analysis Module uses horizontal strips from a pre-defined reference frame to extract eye position traces from the video. This is the main module that does most of the analytical work on the video. A single output with the same name as the video but with `_hz_final.mat` appended to it is generated, containing the "useful" eye position traces, time array, parameters structure, and reference frame path used in the analysis.
 
