@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=1DxiGeglNd0gj_IyrPUAnYEj0v0JTm6md)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/fineRef/fineRef.png)
 
 The Make Fine Reference Frame creates a more precise retinal montage using horizontal strips of the coarse reference frame (generated from the Make Coarse Reference Frame), and uses those improved eye movement estimates to generate a refined reference frame. The reference frame generated through this step will be the actual one used in the analysis of eye position traces. Two separate .mat files are created: one that stores the final "useful" eye position traces generated through the analysis of the coarse reference frame (with the same title as the original video, but with the extension `hz_final.mat`), and another that stores the actual refined reference frame (same title as original video, but with the extension `_refframe.mat`). (**NOTE**: If the Strip Analysis Module is also enabled, the `_hz_final.mat` file will be overwritten by it.)
 
