@@ -24,4 +24,4 @@ Determines the frame number of the video that will be used as the initial refere
 To speed up computation, this module scales down each frame by some factor before performing cross-correlation with the initial reference frame. Changing this number will change the magnitude of how much each frame is scaled (the closer it is to `0`, the more each frame shrinks).
 
 #### Frame Increment `= 1`
-To speed up computation, you can increment through the frames of the video more coarsely if desired. `1` means use every frame, `2` means use every other frame, `3` means use every first of three frames, and so on.
+To speed up computation, you can increment through the frames of the video more coarsely if desired. `1` means use every frame, `2` means use the first of every two frames (every other frame), `3` means use the first of every three frames, and so on.
