@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=16XyD-roAqdveGo98eVU7JtxJmvxU10iL)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/removeStim/removeStim.png)
 
 The Remove Stimulus Module first finds the location of the chosen stimulus at each video frame and stores them in a .mat file. Then, it removes an area around the stimulus from each video frame, producing a new version of the video with a `_nostim` extension. The new video is stored in the same location as the original video.
 
