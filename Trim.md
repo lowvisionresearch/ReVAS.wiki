@@ -1,9 +1,23 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/trim.png)
 
-The Trim Module trims the video's upper and right edges. It then produces a trimmed version of the video, stored in the same location as the original video, but with `_dwt` appended to the original file name.
+The Trim Module trims away pixels from the edges of the video. The produced trimmed version of the video is then stored in the same location as the original video, but with `_dwt` appended to the original file name.
 
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
-- Allow Overwriting: If this box is checked, any file with the same name as the output will be overwritten. If this box is not checked and a file with the same name as the output exists in the same folder, the module will not execute. Default value = Checked.	
+#### Overwrite `= Checked`  
+If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
+
 ### Trim Options
-- Border Trim Amount: This is the number of rows/columns (in pixels) that will be removed from the upper/right edges of the video. Default value = 24 px.
+#### Left Border `= 0 px`
+The number of columns (in pixels) that will be removed from the left edge of the video. 
+
+#### Right Border `= 24 px`
+The number of columns (in pixels) that will be removed from the right edge of the video. 
+
+#### Top Border `= 24 px`
+The number of rows (in pixels) that will be removed from the top edge of the video. 
+
+#### Bottom Border `= 0 px`
+The number of rows (in pixels) that will be removed from the bottom edge of the video. 
