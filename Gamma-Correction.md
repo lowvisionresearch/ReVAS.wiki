@@ -1,9 +1,16 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/gammaCorrect/gammaCorrect.png)
 
-The Gamma Correction Module applies gamma correction to the video to adjust the intensity of each frame. It produces a gamma-corrected version of the input video stored in the same location, but with `_gamscaled` appended to the original file name.
+Applies [gamma correction](https://en.wikipedia.org/wiki/Gamma_correction) to the video to adjust the intensity of each frame.
+
+The produced gamma-corrected version of the video is saved into the same location as the original video, but with `_gamscaled` appended to the input file name.
 
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
-- Allow Overwriting: If this box is checked, any file with the same name as the output will be overwritten. If this box is not checked and a file with the same name as the output exists in the same folder, the module will not execute. Default value = Checked
+#### Overwrite `= Checked`  
+If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
+
 ### Gamma Correction Options
-- Gamma Exponent: Scales the intensity mapping applied to the video. Values less than 1 will brighten the video, while values greater than 1 will darken the video. Default value = 0.6.
+#### Gamma Exponent `= 0.6`
+Scales the intensity mapping applied to the video. Values `< 1` will brighten the video, while values `> 1` will darken the video.
