@@ -1,11 +1,27 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/coarseRef/coarseRef.png)
 
-The Make Coarse Reference Frame Module creates a retinal montage using whole video frames and makes a "rough" reference frame, to be used as the starting reference frame in our analysis of eye position traces. This frame will later be refined in the Make Fine Reference Frame Module (if enabled). This module creates two .mat files: one that stores the rough frame movements in the video necessary to make the reference frame (titled `framePositions.mat`) and another that stores the actual coarse reference frame (using the same title as the original video, but with `_coarseref.mat` appended).
+Creates a retinal montage using whole video frames to make a "rough" reference frame, to be used as the starting reference frame in our analysis of eye position traces. This frame will later be refined in the Make Fine Reference Frame Module (if enabled).
+
+The rough frame movements of the video are saved into the same location as the input video, and is called `framePositions.mat`.
+
+The coarse reference frame is saved into the same location as the input video, but with `_coarseref` appended to the input file name, and it is saved as a `.mat` file type instead.
 
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
-- Allow Overwriting: If this box is checked, any file with the same name as the output will be overwritten. If this box is not checked and a file with the same name as the output exists in the same folder, the module will not execute. Default value = Checked.
-- Enable Verbosity: If this box is checked, graphs will be displayed on the Graph Window of the Execute Screen during execution to monitor progress. Default value = Checked.
+#### Overwrite `= Checked`  
+If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
+
+#### Verbosity `= Checked`
+If this box is checked, graphs will be displayed in the Graph Window of the Execute Screen during execution to monitor progress. The disadvantage is that execution may take longer.
+
 ### Make Coarse Reference Frame Options
-- Reference Frame Number: Determines the frame number of the video that will be used as the initial reference frame for the analysis. Because this module only generates a coarse reference frame, the initial reference frame should not affect computation too much, provided that the initial frame is fairly representative of the video as a whole. Default value = 15
-- Scaling Factor: To speed up computation, this module scales down each frame by some factor before performing cross-correlation with the initial reference frame. Changing this number will change the magnitude of how much each frame is scaled (the closer the fraction is to 0, the more each frame shrinks). Default value = 0.5
+#### Reference Frame Number `= 3`
+Determines the frame number of the video that will be used as the initial reference frame for the analysis. Because this module only generates a coarse reference frame, the initial reference frame should not affect computation too much, provided that the initial frame is fairly representative of the video as a whole.
+
+#### Scaling Factor `= 0.5`
+To speed up computation, this module scales down each frame by some factor before performing cross-correlation with the initial reference frame. Changing this number will change the magnitude of how much each frame is scaled (the closer it is to `0`, the more each frame shrinks).
+
+#### Frame Increment `= 1`
+To speed up computation, you can increment through the frames of the video more coarsely if desired. `1` means use every frame, `2` means use every other frame, `3` means use every first of three frames, and so on.
