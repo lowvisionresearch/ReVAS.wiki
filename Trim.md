@@ -1,6 +1,8 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/trim.png)
 
-The Trim Module trims away pixels from the edges of the video. The produced trimmed version of the video is then stored in the same location as the original video, but with `_dwt` appended to the original file name.
+The Trim Module trims away pixels from the edges of the video.
+
+The produced trimmed version of the video is saved into the same location as the original video, but with `_dwt` appended to the original file name.
 
 ## Parameters
 The default values are shown as **`= val`** next to parameter names below.
