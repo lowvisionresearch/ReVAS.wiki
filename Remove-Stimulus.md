@@ -7,6 +7,8 @@ The locations of the stimulus in each video frame is saved into the same locatio
 The produced version of the video with the stimulus removed is saved into the same location as the original video, but with `_nostim` appended to the input file name.
 
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
 #### Overwrite `= Checked`
 If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
