@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=1Pgjsa-bK0QuY6BBjaPZmqpjohgKgqGBo)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/filtering/filtering.png)
 
 The Filtering Module fixes temporal gaps in the eye position traces due to blinks or bad strips, applies a series of filters, and then removes interpolated regions. This module produces a .mat file with the same name as the previous strip analysis file but with `_filtered` appended to it, containing the filtered version of the strip analyzed traces.
 		
