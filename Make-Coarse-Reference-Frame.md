@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=194rXoBK3BX3Kec4EYpPNtAGfXxU6Ntfn)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/coarseRef/coarseRef.png)
 
 The Make Coarse Reference Frame Module creates a retinal montage using whole video frames and makes a "rough" reference frame, to be used as the starting reference frame in our analysis of eye position traces. This frame will later be refined in the Make Fine Reference Frame Module (if enabled). This module creates two .mat files: one that stores the rough frame movements in the video necessary to make the reference frame (titled `framePositions.mat`) and another that stores the actual coarse reference frame (using the same title as the original video, but with `_coarseref.mat` appended).
 
