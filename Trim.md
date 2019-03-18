@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=1_PywSJP3U_AmTWc2n8qmhQbhT_eodhY0)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/trim.png)
 
 The Trim Module trims the video's upper and right edges. It then produces a trimmed version of the video, stored in the same location as the original video, but with `_dwt` appended to the original file name.
 
