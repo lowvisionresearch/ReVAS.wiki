@@ -5,13 +5,13 @@ Follow this option if you are not familiar with Matlab and want to use ReVAS as-
     - [Windows](https://drive.google.com/open?id=1FG4E3YFulRBR2iaq3m77sqbg0IDJIxhH)
 
 2. A ReVAS installer should appear in your downloads; open it and wait for the installer to load. You will be brought to the ReVAS Installer window.
-![](https://drive.google.com/uc?export=view&id=1Bmh0snvhsJWdH-Uyro2C4_Z5E1rIqzGN)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/setup/install1.png)
 
 3. Follow the instructions on the installer. If successful, your ReVAS tool should start downloading.
-![](https://drive.google.com/uc?export=view&id=1tv-QHNqwkgsRuP2GsJirwxdq2Z3Mgzgw)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/setup/install2.png)
 
 4. When the download is finished, you should see the following window.
-![](https://drive.google.com/uc?export=view&id=1ScksIDTDq5YjH5WK6GK5S9uK-jpkXt8M)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/setup/install3.png)
 
 5. To start up ReVAS, navigate to the folder where you installed ReVAS. From that folder, the path to the application should be `SELAB > application > ReVAS'. Double-click on the ReVAS application to launch the ReVAS tool.
 
