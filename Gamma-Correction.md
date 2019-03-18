@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=11S_12p3GUl88RpqJ-mxp4HvhBU42JNAe)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/gammaCorrect/gammaCorrect.png)
 
 The Gamma Correction Module applies gamma correction to the video to adjust the intensity of each frame. It produces a gamma-corrected version of the input video stored in the same location, but with `_gamscaled` appended to the original file name.
 
