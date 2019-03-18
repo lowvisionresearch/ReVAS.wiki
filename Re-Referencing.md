@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=1gEnEQ_o7pqyth81TkUMH9BDr9iwDPebQ)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/reref/reref.png)
 
 The Re-Referencing Module adds offsets to the eye position traces, so that all positions are based on a global reference frame. This module produces a .mat file with the same name as the previous strip analysis file but with `_reref` appended to it, containing the re-referenced version of the strip analyzed traces.
 		
