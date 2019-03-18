@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=1oyHVe4AkK0kiRaZHjneaEfLAwkVv8BiD)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/bandpassFilt/bandpassFilt.png)
 
 The Bandpass Filtering Module smoothes, filters, and normalizes the video to remove high-frequency or low-frequency noise that could otherwise interfere with the analysis. It produces a bandpass-filtered version of the input video in the same location as the original, with `_bandfilt` appended to the original file name.
 
