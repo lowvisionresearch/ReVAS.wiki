@@ -1,4 +1,4 @@
-![](https://drive.google.com/uc?export=view&id=1OIhkpe-5GHcsqIyg81dG2TS5FDkPIobx)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/saccadeDetection/saccadeDetection.png)
 
 The Saccade Detection Module searches through the video to detect saccades and drifts in eye movement. It does this through a detection of frames with exceptional differences in velocity. This module produces a .mat file with the same name as the original video but with `_sacsdrift` appended to it, containing information about the saccades and drifts.
 
