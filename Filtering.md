@@ -27,13 +27,13 @@ If this box is checked, a 60 Hz Notch Filter will be applied before Filter #1 an
 
 ### Filter #1
 #### Median Filtering `= Selected`
-Select this option to use median-based filtering on the eye position traces for Filter #1. Additional options for this parameter include:
+Select this option to use median-based filtering on the eye position traces for Filter #1. Additional parameters for this option include:
 
 - **Kernel Size `= 11 samples`**  
 Size of the kernel, used to determine the number of samples used to calculate the median.
 
 #### SGO Lay Filtering `= Not Selected`
-Select this option for Filter #1 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Additional options for this parameter include:
+Select this option for Filter #1 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Additional parameters for this option include:
 
 - **Polynomial Order `= 3`**  
 Order of the polynomial used to fit over the data. Least squares error calculation is taken with respect to this fitted polynomial.
@@ -43,13 +43,13 @@ Size of the kernel, used to determine the number of samples used to fit the poly
 
 ### Filter \# 2
 #### Median Filtering `= Not Selected`
-Select this option to use median-based filtering on the eye position traces for Filter #2. Additional options for this parameter include:
+Select this option to use median-based filtering on the eye position traces for Filter #2. Additional parameters for this option include:
 
 - **Kernel Size `= 11 samples`**  
 Size of the kernel, used to determine the number of samples used to calculate the median.
 
 #### SGO Lay Filtering `= Selected`
-Select this option for Filter #2 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Additional options for this parameter include:
+Select this option for Filter #2 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Additional parameters for this option include:
 
 - **Polynomial Order `= 3`**  
 Order of the polynomial used to fit over the data. Least squares error calculation is taken with respect to this fitted polynomial.
