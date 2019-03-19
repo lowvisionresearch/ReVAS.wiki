@@ -1,22 +1,45 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/reref/reref.png)
 
-The Re-Referencing Module adds offsets to the eye position traces, so that all positions are based on a global reference frame. This module produces a .mat file with the same name as the previous strip analysis file but with `_reref` appended to it, containing the re-referenced version of the strip analyzed traces.
-		
+Adds offsets to the eye position traces, so that all positions are based on a global reference frame.
+
+The re-referenced version of the strip analyzed traces are saved into the same location as the input strip analysis file, but with `_reref` appended to the input file name.
+
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
-- Allow Overwriting: If this box is checked, any file with the same name as the output will be overwritten. If this box is not checked and a file with the same name as the output exists in the same folder, the module will not execute. Default value = Checked
-- Enable Verbosity: If this box is checked, graphs will be displayed on the Graph Window of the Execute Screen during execution to monitor progress. Default value = Checked
+#### Overwrite `= Checked`  
+If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
+
+#### Verbosity `= Checked`
+If this box is checked, graphs will be displayed in the Graph Window of the Execute Screen during execution to monitor progress. The disadvantage is that execution may take longer.
 
 ### Re-Referencing Options
-- Global Reference Frame: Select a global reference frame that you want to use. All other positions will be offset relative to the global reference frame that was chosen. Default Value = (none)
-- Search Zone: Size of the search zone for the peak, as a fraction of the entire cross-correlation map. Default Value = 0.5
+#### Global Reference Frame `= (none)`
+Select the global reference frame to be used. All other positions will be offset relative to the global reference frame that was chosen.
+
+#### Search Zone `= 0.5`
+Size of the search zone for the peak, as a fraction of the entire cross-correlation map.
 
 ### Find Peak Method
-- Use raw correlation map: Search for peaks using the raw correlation map, to localize the local reference frame on the global reference frame. Default value = Not Selected
-- Use gaussian-filtered map: Search for peaks using a correlation map, after it has been subtracted from a Gaussian-filtered version of the map. Default value = Selected
-    - Kernel Size: Size of the Gaussian kernel used for median filtering. Default value = 21
-- Torsion Options
-    - Torsion Correction: Set this option if you want to improve cross-correlations by rotating the local reference frame with a range of tilts. Default value = Checked
-        - Tilt Lower Bound: The lowest tilt value that will be checked. Default value = -5
-        - Tilt Upper Bound: The highest tilt value that will be checked. Default value = 5
-        - Tilt Step Size: The size of each step when moving to the next tilt value to check. Default value = 1
+#### Use raw correlation map `= Not Selected`
+Search for peaks using the raw correlation map to localize the local reference frame on the global reference frame.
+
+#### Use gaussian-filtered map `= Selected`
+Search for peaks using a correlation map, after it has been subtracted from a Gaussian-filtered version of the map. Additional options for this parameter include:
+
+- **Kernel Size `= 21`**  
+Size of the Gaussian kernel used for median filtering.
+
+### Torsion Options
+#### Torsion Correction `= Checked`
+If this box is checked, will attempt to improve cross-correlations by rotating the local reference frame with a range of tilts. Additional options for this parameter include:
+
+- **Tilt Lower Bound `= - 5`**  
+The lowest tilt value that will be checked.
+
+- **Tilt Upper Bound `= 5`**  
+The highest tilt value that will be checked.
+
+- **Tilt Step Size `= 1`**  
+The size of each step when moving to the next tilt value to check.
