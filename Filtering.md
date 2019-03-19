@@ -1,26 +1,61 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/filtering/filtering.png)
 
-The Filtering Module fixes temporal gaps in the eye position traces due to blinks or bad strips, applies a series of filters, and then removes interpolated regions. This module produces a .mat file with the same name as the previous strip analysis file but with `_filtered` appended to it, containing the filtered version of the strip analyzed traces.
-		
+Fixes temporal gaps in the eye position traces due to blinks or bad strips, applies a series of filters, and then removes interpolated regions.
+
+The filtered version of the strip analyzed traces are saved into the same location as the input strip analysis file, but with `_filtered` appended to the input file name. 
+
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
-- Allow Overwriting: If this box is checked, any file with the same name as the output will be overwritten. If this box is not checked and a file with the same name as the output exists in the same folder, the module will not execute. Default value = Checked
-- Enable Verbosity: If this box is checked, graphs will be displayed on the Graph Window of the Execute Screen during execution to monitor progress. Default value = Checked
+#### Overwrite `= Checked`  
+If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
+
+#### Verbosity `= Checked`
+If this box is checked, graphs will be displayed in the Graph Window of the Execute Screen during execution to monitor progress. The disadvantage is that execution may take longer.
 
 ### Filtering Options
-- Maximum Gap Duration: The maximum gap duration allowed in the eye position traces. Any gaps shorter than this value will be interpolated in the final traces. Default value = 10 ms
+#### Maximum Gap (ms) `= 10 ms`
+The maximum gap duration allowed in the eye position traces. Any gaps shorter than this value will be interpolated in the final traces.
 
-### Filter \# 1
-- Median Filtering: Select this option for Filter \#1 if you want to use median-based filtering on the eye position traces. Default Value = Selected
-    - Kernel Size: Size of the kernel, used to determine the number of samples used to calculate the median. Default Value = 11 samples
-- SGO Lay Filtering: Select this option for Filter \#1 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Default Value = Not Selected
-    - Polynomial Order: Order of the polynomial you want to use to fit over the data. Least squares error calculation is taken with respect to this fitted polynomial. Default Value = 3
-    - Kernel Size: Size of the kernel, used to determine the number of samples used to fit the polynomial. Default Value = 15 samples
+### Pre-filtering Options
+#### 30 Hz Notch Filter `= Not Checked`
+If this box is checked, a 30 Hz Notch Filter will be applied before Filter #1 and #2 are applied.
+
+#### 60 Hz Notch Filter `= Not Checked`
+If this box is checked, a 60 Hz Notch Filter will be applied before Filter #1 and #2 are applied.
+
+### Filter #1
+#### Median Filtering `= Selected`
+Select this option to use median-based filtering on the eye position traces for Filter #1. Additional options for this parameter include:
+
+- **Kernel Size `= 11 samples`**  
+Size of the kernel, used to determine the number of samples used to calculate the median.
+
+#### SGO Lay Filtering `= Not Selected`
+Select this option for Filter #1 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Additional options for this parameter include:
+
+- **Polynomial Order `= 3`**  
+Order of the polynomial used to fit over the data. Least squares error calculation is taken with respect to this fitted polynomial.
+
+- **Kernel Size `= 15 samples`**  
+Size of the kernel, used to determine the number of samples used to fit the polynomial.
 
 ### Filter \# 2
-- Median Filtering: Select this option for Filter \#2 if you want to use median-based filtering on the eye position traces. Default Value = Not Selected
-    - Kernel Size: Size of the kernel, used to determine the number of samples used to calculate the median. Default Value = 11 samples
-- SGO Lay Filtering: Select this option for Filter \#2 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Default Value = Selected
-    - Polynomial Order: Order of the polynomial you want to use to fit over the data. Least squares error calculation is taken with respect to this fitted polynomial. Default Value = 3
-    - Kernel Size: Size of the kernel, used to determine the number of samples used to fit the polynomial. Default Value = 15 samples
-- No Filter: Select this option if you do not want to use Filter \#2. Default Value = Not Selected
+#### Median Filtering `= Not Selected`
+Select this option to use median-based filtering on the eye position traces for Filter #2. Additional options for this parameter include:
+
+- **Kernel Size `= 11 samples`**  
+Size of the kernel, used to determine the number of samples used to calculate the median.
+
+#### SGO Lay Filtering `= Selected`
+Select this option for Filter #2 if you want to use Savitzky-Golay smoothing filter (digital smoothing polynomial filter, or least-squares smoothing filter) on the eye position traces. Additional options for this parameter include:
+
+- **Polynomial Order `= 3`**  
+Order of the polynomial used to fit over the data. Least squares error calculation is taken with respect to this fitted polynomial.
+
+- **Kernel Size `= 15 samples`**  
+Size of the kernel, used to determine the number of samples used to fit the polynomial.
+
+#### No Filter `= Not Selected`
+Select this option if you do not want to use Filter #2.
