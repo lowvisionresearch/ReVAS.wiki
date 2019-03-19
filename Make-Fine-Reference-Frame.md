@@ -1,13 +1,24 @@
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/fineRef/fineRef.png)
 
-The Make Fine Reference Frame creates a more precise retinal montage using horizontal strips of the coarse reference frame (generated from the Make Coarse Reference Frame), and uses those improved eye movement estimates to generate a refined reference frame. The reference frame generated through this step will be the actual one used in the analysis of eye position traces. Two separate .mat files are created: one that stores the final "useful" eye position traces generated through the analysis of the coarse reference frame (with the same title as the original video, but with the extension `hz_final.mat`), and another that stores the actual refined reference frame (same title as original video, but with the extension `_refframe.mat`). (**NOTE**: If the Strip Analysis Module is also enabled, the `_hz_final.mat` file will be overwritten by it.)
+Creates a more precise retinal montage using horizontal strips of the [coarse reference frame](https://github.com/lowvisionresearch/ReVAS/wiki/Make-Coarse-Reference-Frame), and uses those improved eye movement estimates to generate a fine reference frame. If this module is enabled, then this fine reference frame, rather than the coarse reference frae, will be the one used in the analysis of eye position traces downstream.
+
+The "useful" eye position traces generated through the analysis of the coarse reference frame are saved into the same location as the input video, but with `_###_hz_final` appended to the input file name where ### are numbers corresponding to the frequency used, and it is saved as a `.mat` file type instead. (**NOTE**: If the Strip Analysis Module is also enabled, this `..._###_hz_final.mat` file will be overwritten by it when that module is executed.)
+
+The fine reference frame is saved into the same location as the input video, but with `_refframe` appended to the input file name, and it is saved as a `.mat` file type instead.
+
 
 ## Parameters
+The default values are shown as **`= val`** next to parameter names below.
+
 ### Usage Options
-- Allow Overwriting: If this box is checked, any file with the same name as the output will be overwritten. If this box is not checked and a file with the same name as the output exists in the same folder, the module will not execute. Default value = Checked
-- Enable Verbosity: If this box is checked, graphs will be displayed on the Graph Window of the Execute Screen during execution to monitor progress. Default value = Checked
-### Make Fine Reference Frame Options
-- Number of Iterations: This is how many times this module is executed; the more times it is executed, the more refined the reference frame can get, but the longer the process will take. Default value = 1
+#### Overwrite `= Checked`  
+If this box is checked, and if a file already has the same name as the output file, it will be overwritten with the new output. If this box is not checked and a file with the same name as the output file exists in the same directory, the module will be skipped. 
+
+#### Verbosity `= Checked`
+If this box is checked, graphs will be displayed in the Graph Window of the Execute Screen during execution to monitor progress. The disadvantage is that execution may take longer.
+
+### Fine Ref Options
+####Number of Iterations `= 1This is how many times this module is executed; the more times it is executed, the more refined the reference frame can get, but the longer the process will take. Default value = 1
 			
 ### Strip Options
 - Strip Height: The height of each strip when performing the strip analysis using the coarse reference frame. Default value = 15 px
