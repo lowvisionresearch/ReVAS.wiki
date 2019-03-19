@@ -26,14 +26,14 @@ Size of the search zone for the peak, as a fraction of the entire cross-correlat
 Search for peaks using the raw correlation map to localize the local reference frame on the global reference frame.
 
 #### Use gaussian-filtered map `= Selected`
-Search for peaks using a correlation map, after it has been subtracted from a Gaussian-filtered version of the map. Additional options for this parameter include:
+Search for peaks using a correlation map, after it has been subtracted from a Gaussian-filtered version of the map. Additional parameters for this option include:
 
 - **Kernel Size `= 21`**  
 Size of the Gaussian kernel used for median filtering.
 
 ### Torsion Options
 #### Torsion Correction `= Checked`
-If this box is checked, will attempt to improve cross-correlations by rotating the local reference frame with a range of tilts. Additional options for this parameter include:
+If this box is checked, will attempt to improve cross-correlations by rotating the local reference frame with a range of tilts. Additional parameters for this option include:
 
 - **Tilt Lower Bound `= - 5`**  
 The lowest tilt value that will be checked.
