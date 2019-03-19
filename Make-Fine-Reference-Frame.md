@@ -39,7 +39,7 @@ During strip analysis with the coarse reference frame, if a particular correlati
 			
 ### Adaptive Search Options
 #### Adaptive Search `= Unchecked`
-If this box is checked, the module will perform Adaptive Search when performing strip analysis of the coarse reference frame. Adaptive Search decreases the search window for finding peaks on correlation maps, which can reduce the overall running time of the analysis, but at the risk of slightly lower accuracy during correlation. Additional options for this parameter include:
+If this box is checked, the module will perform Adaptive Search when performing strip analysis of the coarse reference frame. Adaptive Search decreases the search window for finding peaks on correlation maps, which can reduce the overall running time of the analysis, but at the risk of slightly lower accuracy during correlation. Additional parameters for this option include:
 
 - **Scaling Factor `= 8`**  
 This is the number of times to temporarily scale down the coarse reference frame to perform preliminary eye position estimates, The higher this value, the more the reference frame will be scaled down.
@@ -49,7 +49,7 @@ This is the size of the search window. This search window will be centered aroun
 
 ### Subpixel Options
 #### Enable Subpixel Interpolation `= Checked`
-If this box is checked, the module will apply Subpixel Interpolation to the correlation maps during strip analysis of the coarse reference frame. It will fit a continuous interpolation function over the discrete values obtained during correlation, resulting in a smoother correlation map. Additional options for this parameter include:
+If this box is checked, the module will apply Subpixel Interpolation to the correlation maps during strip analysis of the coarse reference frame. It will fit a continuous interpolation function over the discrete values obtained during correlation, resulting in a smoother correlation map. Additional parameters for this option include:
 
 - **Neighborhood Size (px) `= 7 px`**  
 The window size centered around the peak value of the correlation map. It determines the size of the meshgrid applied at the center of the peak during interpolation.
