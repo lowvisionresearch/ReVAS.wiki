@@ -46,20 +46,20 @@ Once everything has been configured to your preferences, press the `Execute` but
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/exec2.png)
 
 ## 4. Finishing Execution/Aborting Early
-Once execution has finished, a message should appear both as a pop-up and in the message window. Press OK to confirm and to close the pop-up.
+Once execution has finished, a message should appear both as a pop-up and in the message window. Press `OK` to confirm and to close the pop-up.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/finish1.png)
 
 At this point, you have a couple of options:
-    - Pressing the SAVE LOG button will save the outputs recorded in the message display box during execution. This option will not appear if you are using the `Parallelization` option.
-    - Pressing the RE-CONFIGURE button will send you back to the Configure Screen, where you are able to change the configurations for your analysis.
+    - Pressing the `Save Log` button will save the outputs recorded in the message display box during execution. This option will not be available if you are using the `Parallelization` option.
+    - Pressing the `Re-configure button will send you back to the Configure Screen, where you are able to change the configurations for your analysis.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/finish2.png)
 
-If you want to stop the analysis process during its execution, press the ABORT button (will not appear if using the Parallelization option). Execution will stop as soon as it is able to, and a message should appear both as a pop-up and in the message window.
+If you want to stop the analysis process during its execution, press the `Abort` button (will not be available if using the Parallelization option). Execution will stop as soon as it is able to, and a message should appear both as a pop-up and in the message window.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/finish3.png)
 
-Press OK to confirm and to close the pop-up. From there, you are free to either save the log or re-configure.
+Press `OK` to confirm and to close the pop-up. From there, you are free to either save the log or re-configure.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/finish4.png)
