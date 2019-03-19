@@ -21,7 +21,7 @@ If this box is checked, graphs will be displayed in the Graph Window of the Exec
 If this option is chosen, you can choose an image from your files to represent your stimulus. The module will use this image when it searches for the stimulus in each video frame. Choose this option and press the `Select` button to browse and select your stimulus image. As a sample, we provide a [standard white E](https://github.com/lowvisionresearch/ReVAS/blob/master/corepipeline/stimulus_e.gif) and a [standard white fixation cross](https://github.com/lowvisionresearch/ReVAS/blob/master/corepipeline/stimulus_cross.gif).
 
 #### Use Cross as Stimulus `= Selected`
-If this option is chosen, the module will assume that you are using a standard white fixation cross as the stimulus. Additional options for this parameter include:
+If this option is chosen, the module will assume that you are using a standard white fixation cross as the stimulus. Additional parameters for this option include:
 - **Stimulus Size** `= 11 px`  
 The pixel size of the stimulus cross (the height and width, which must be the same).
 - **Cross Thickness** `= 1 px`  
