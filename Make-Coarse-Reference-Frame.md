@@ -16,7 +16,7 @@ If this box is checked, and if a file already has the same name as the output fi
 #### Verbosity `= Checked`
 If this box is checked, graphs will be displayed in the Graph Window of the Execute Screen during execution to monitor progress. The disadvantage is that execution may take longer.
 
-### Make Coarse Reference Frame Options
+### Coarse Ref Options
 #### Reference Frame Number `= 3`
 Determines the frame number of the video that will be used as the initial reference frame for the analysis. Because this module only generates a coarse reference frame, the initial reference frame should not affect computation too much, provided that the initial frame is fairly representative of the video as a whole.
 
