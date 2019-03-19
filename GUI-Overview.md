@@ -27,11 +27,11 @@
 
 1. Message Window: Messages are displayed here. During execution, this screen should output “Execution in Progress…” Other messages should be displayed as well when appropriate, such as end of execution or any errors.
 
-2. Re-Configure: Press RE-CONFIGURE to go back to configuration screen and change configurations. This cannot be pressed during execution.
+2. Re-Configure: Press `Re-configure` to go back to configuration screen and change configurations. This cannot be pressed during execution.
 
-3. Save Log: Press SAVE LOG to save log file. This cannot be pressed during execution. Option is disabled during parallelization.
+3. Save Log: Press `Save Log` to save log file. This cannot be pressed during execution. Option is disabled during parallelization.
 
-4. Abort: Press ABORT to abort execution. Option is disabled during parallelization.
+4. Abort: Press `Abort` to abort execution. Option is disabled during parallelization.
 
 5. Graph Window: Graph construction should be displayed in these two locations, if verbosity is enabled for a particular module.
 
@@ -42,13 +42,13 @@ To save a configuration, first make sure it is enabled. To do this, simply press
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module1.png)
 
-Once the module is set to ENABLED, select the CONFIGURE button immediately to the right of the ENABLED button.
+Once the module is enabled, select the `Settings` button immediately to the right of the module button.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module2.png)
 
-The screen below should pop up in a new window. Change the parameters of the selected module to your preferences (for information on what each configuration does, see each Module's page, accessible via the sidebar). To save these parameters, press the green SAVE button. Otherwise, press CANCEL.
+The screen below should pop up in a new window. Change the parameters of the selected module to your preferences (for information on what each configuration does, see each Module's page, accessible via the sidebar). To save these parameters, press the `Save` button. Otherwise, press `Cancel`.
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module3.png)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/trim.png)
 
 After making all the necessary changes to each configuration, go to the Toolbar at the top of the Configuration Screen and select `File > Save Configurations`.
 
