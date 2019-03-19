@@ -6,7 +6,6 @@ The "useful" eye position traces generated through the analysis of the coarse re
 
 The fine reference frame is saved into the same location as the input video, but with `_refframe` appended to the input file name, and it is saved as a `.mat` file type instead.
 
-
 ## Parameters
 The default values are shown as **`= val`** next to parameter names below.
 
