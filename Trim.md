@@ -23,3 +23,12 @@ The number of rows (in pixels) that will be removed from the top edge of the vid
 
 #### Bottom Border `= 0 px`
 The number of rows (in pixels) that will be removed from the bottom edge of the video. 
+
+## Example
+Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
+
+#### Before
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/sample10deg.gif)
+
+#### After
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/sample10deg_dwt.gif)
