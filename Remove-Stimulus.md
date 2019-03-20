@@ -33,3 +33,12 @@ If this box is checked, remove an area around the stimulus different from the si
 The width of the area to be removed in pixels.
 - **Height (vertical)** `= 11 px`  
 The height of the area to be removed in pixels.
+
+## Example
+Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
+
+#### Before
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/sample10deg_dwt.gif)
+
+#### After
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/removeStim/sample10deg_dwt_nostim.gif)
