@@ -66,3 +66,12 @@ The grid spacing of the meshgrid applied to the correlation map (divided by 100)
 ### Output Options
 #### Create Stabilized Video `= Unchecked`
 If this box is checked, a video with the frames stabilized according to the eye position traces will also be created and saved to a file in the same location as the input video, but with `_stabilized` appended to the input file name, and it is saved as a `.avi` file type instead.
+
+## Example
+Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
+
+#### Fine Reference Frame
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/fineRef/fineRefFrame.jpg)
+
+#### Stabilized Video
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/strip/sample10deg_dwt_nostim_gamscaled_bandfilt_stabilized.gif)
