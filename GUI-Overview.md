@@ -36,7 +36,8 @@
 5. Graph Window: Graph construction should be displayed in these two locations, if verbosity is enabled for a particular module.
 
 ## Module Overview
-1. Loading and saving configurations: The following steps will demonstrate how to load and save configurations. (The trim configuration will be used as an example. These steps can be applied to the other configurations as well.)
+### Loading and Saving Configurations
+The following steps will demonstrate how to load and save configurations. (The trim configuration will be used as an example. These steps can be applied to the other configurations as well.)
 
 To save a configuration, first make sure it is enabled. To do this, simply press the button to the right of the module’s name to toggle between “ENABLED” and “DISABLED”.
 
@@ -60,7 +61,8 @@ To load configurations, go to the Toolbar at the top of the Configuration Screen
 
 Select the `.mat` file that corresponds to the configuration file that was saved before, and press `Open`. The configurations should be loaded.
 
-2. Parallelization option: Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the `Parallelization` button.
+### Parallelization Option
+Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the `Parallelization` button.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module4.png)
 
