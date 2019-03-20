@@ -56,3 +56,12 @@ The window size centered around the peak value of the correlation map. It determ
 
 - **Subpixel Depth `= 2`**  
 The grid spacing of the meshgrid applied to the correlation map (divided by 100). The smaller this value is, the finer the correlation map will be after interpolation.
+
+## Example
+Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
+
+#### Before
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/coarseRef/coarseRefFrame.jpg)
+
+#### After
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/fineRef/fineRefFrame.jpg)
