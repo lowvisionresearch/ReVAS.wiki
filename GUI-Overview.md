@@ -75,6 +75,6 @@ The Parallelization Options screen should pop up in a new window. There are two 
 
 To select either option, simply check the box next to it. Press `Save` to confirm these changes, or press `Cancel` to go back.
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module8.png)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module5.png)
 
 After selecting these options, press `Execute` to begin the analysis with Parallelization.
