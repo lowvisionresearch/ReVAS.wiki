@@ -1,6 +1,6 @@
 ## Configuration Overview
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/config.jpg)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/config.png)
 
 1. Input Videos: Options for the type of input video.
     - Raw
