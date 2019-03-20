@@ -23,7 +23,7 @@
 
 ## Execute Overview
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/execute.jpg)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/execute.png)
 
 1. Message Window: Messages are displayed here. During execution, this screen should output “Execution in Progress…” Other messages should be displayed as well when appropriate, such as end of execution or any errors.
 
@@ -39,7 +39,7 @@
 ### Loading and Saving Configurations
 The following steps will demonstrate how to load and save configurations. (The trim configuration will be used as an example. These steps can be applied to the other configurations as well.)
 
-To save a configuration, first make sure it is enabled. To do this, simply press the button to the right of the module’s name to toggle between “ENABLED” and “DISABLED”.
+To save a configuration, first make sure it is enabled. To do this, simply press the button to the right of the module’s name to toggle it between its blue enabled state and white disabled state.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module1.png)
 
