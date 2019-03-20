@@ -52,21 +52,17 @@ The screen below should pop up in a new window. Change the parameters of the sel
 
 After making all the necessary changes to each configuration, go to the Toolbar at the top of the Configuration Screen and select `File > Save Configurations`.
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module4.png)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module3.png)
 
 Select a location to save your configurations. The default name will be set to `configurations.mat`; you may change the name if you wish. Press `Save` to save your configurations.
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module5.png)
-
 To load configurations, go to the Toolbar at the top of the Configuration Screen and select `File > Load Configurations`.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module6.png)
 
 Select the `.mat` file that corresponds to the configuration file that was saved before, and press `Open`. The configurations should be loaded.
 
 2. Parallelization option: Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the `Parallelization` button.
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module7.jpg)
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module4.png)
 
 The Parallelization Options screen should pop up in a new window. There are two options: Multi-core Processing and GPU Computing. (**NOTE**: These options should only be selected if the computer has the capacity for them.)
 
