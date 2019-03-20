@@ -25,3 +25,12 @@ To speed up computation, this module scales down each frame by some factor befor
 
 #### Frame Increment `= 1`
 To speed up computation, you can increment through the frames of the video more coarsely if desired. `1` means use every frame, `2` means use the first of every two frames (every other frame), `3` means use the first of every three frames, and so on.
+
+## Example
+Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
+
+#### Before
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/bandpassFilt/sample10deg_dwt_nostim_gamscaled_bandfilt.gif)
+
+#### After
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/coarseRef/coarseRefFrame.jpg)
