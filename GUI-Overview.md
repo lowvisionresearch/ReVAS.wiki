@@ -15,7 +15,7 @@
 
 4. Parallelization: Opens menu for parallelization options.
 
-5. Enable / Disable Modules: Options to enable or disable modules (click button to enable or disable).
+5. Enable / Disable Modules: Options to enable or disable modules (click button to enable or disable). Blue indicates enabled, white indicates disabled.
 
 6. Configure Modules: Press to configure values for particular feature.
 
