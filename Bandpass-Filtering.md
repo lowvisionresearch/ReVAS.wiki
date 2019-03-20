@@ -17,3 +17,12 @@ Used for filtering out high-frequency noise in the frames. The input value repre
 
 #### Low Spatial Frequency Cutoff (cyc/im)`= 3 cycles/image`
 Used for removing low-frequency fluctuations in the video that may result due to brightness gradients. Increasing the cutoff value increases the range of low-spatial frequencies to be removed.
+
+## Example
+Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
+
+#### Before
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/gammaCorrect/sample10deg_dwt_nostim_gamscaled.gif)
+
+#### After
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/bandpassFilt/sample10deg_dwt_nostim_gamscaled_bandfilt.gif)
