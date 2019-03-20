@@ -64,7 +64,7 @@ To load configurations, go to the Toolbar at the top of the Configuration Screen
 
 Select the `.mat` file that corresponds to the configuration file that was saved before, and press `Open`. The configurations should be loaded.
 
-2. Parallelization option: Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the yellow PARALLELIZATION button.
+2. Parallelization option: Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the `Parallelization` button.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module7.jpg)
 
@@ -73,8 +73,8 @@ The Parallelization Options screen should pop up in a new window. There are two 
 - Multi-core Processing: Utilizes multiple cores in your CPU to speed up computation. Only certain modules have the capacity for parallel computing.
 - Allow GPU Computing: For certain modules, if a Graphical Processing Unit is available, enabling this option transfers data to and performs computation on the GPU, which can result in faster computation.
 
-To select either option, simply check the box next to it. Press SAVE to confirm these changes, or press CANCEL to go back.
+To select either option, simply check the box next to it. Press `Save` to confirm these changes, or press `Cancel` to go back.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module8.png)
 
-After selecting these options, press EXECUTE to begin the analysis with Parallelization.
+After selecting these options, press `Execute` to begin the analysis with Parallelization.
