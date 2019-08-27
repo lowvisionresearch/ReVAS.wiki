@@ -4,7 +4,7 @@ Searches through the video to detect saccades and drifts in eye movement by dete
 
 This module produces a .mat file with the same name as the original video but with `_sacsdrift` appended to it, containing information about the saccades and drifts.
 
-Information about the saccades and drifts are saved into the same location as the input strip analysis file, but with `_sacsdrift` appended to the input file name.
+Information about the saccades and drifts are saved into the same location as the input strip analysis file, but with `_sacsdrifts` appended to the input file name.
 
 ## Parameters
 The default values are shown as **`= val`** next to parameter names below.
