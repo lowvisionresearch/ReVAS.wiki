@@ -26,7 +26,7 @@ The frequency at which strips are taken. The number of strips equals the Samplin
 
 ### Peak Options
 #### Enable Gaussian Filtering `= Selected`
-If enabled, the module will use a Gaussian Filtering method to determine "useful" peaks on the correlation map (which corresponds to ``useful'' eye position traces). Additional parameters for this option include:
+If enabled, the module will use a Gaussian Filtering method to determine "useful" peaks on the correlation map (which corresponds to "useful" eye position traces). Additional parameters for this option include:
 
 - **Standard Deviation `= 10`**  
 The standard deviation for the Gaussian filter.
