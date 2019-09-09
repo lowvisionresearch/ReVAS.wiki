@@ -53,6 +53,9 @@ The number of times to temporarily scale down the pre-defined reference frame to
 - **Search Window Height (px)`= 79 px`**  
 The size of the search window. This search window will be centered around the preliminary eye position estimates obtained from the analysis of the scaled down reference frame.
 
+- **Look Back Time (ms)`= 10 ms`**
+(Option not available in the GUI at this time). The amount of time to look back upon when predicting velocities during adaptive search. For `T = 10 ms` at `500 Hz` sampling rate, we would use the last `5` samples for instance. For the same `T` but `1000 Hz` sampling rate, we would use last `10` samples.
+
 ### Subpixel Options
 #### Subpixel Interpolation `= Checked`
 If this box is checked, the module will apply Subpixel Interpolation to the correlation maps. It will fit a continuous interpolation function over the discrete values obtained during correlation, resulting in a smoother correlation map. Additional parameters for this option include:
