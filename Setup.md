@@ -39,3 +39,14 @@ If you're unfamiliar with the Matlab environment, you can get started by...
 1. Navigate Matlab so that your downloaded/cloned ReVAS directory is the current directory, and it indicates as such.
 2. In the Command Window, and all nested directories to the path by running the command `addpath(genpath(pwd))`.
 3. Finally, refer to the [example `demo/SampleRunner.m` script](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/SampleRunner.m) to see how the functions/modules are invoked and how a video can be sent through the pipeline with your desired parameters.
+
+## Mex File Compilation
+It is possible that the provided files need to be recompiled for your computer. You can do so as follows:
+To run, follow these steps:
+1. Change your current working folder to [third_party/visionopencv/TemplateMatching](https://github.com/lowvisionresearch/ReVAS/tree/master/third_party/visionopencv/TemplateMatching) where source file [matchTemplateOCV.cpp](https://github.com/lowvisionresearch/ReVAS/blob/master/third_party/visionopencv/TemplateMatching/matchTemplateOCV.cpp) is located.
+
+2. Compile the MEX-file from the source file by running in the command window: `mexOpenCV matchTemplateOCV.cpp`
+
+3. Verify that it works by running the test script `testMatchTemplate.m` located in the same directory.
+
+The GPU version can be compiled similarly.
