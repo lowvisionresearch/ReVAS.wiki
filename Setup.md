@@ -15,6 +15,8 @@ Follow this option if you are not familiar with Matlab and want to use ReVAS as-
 
 5. To start up ReVAS, navigate to the folder where you installed ReVAS. From that folder, the path to the application should be `SELAB > application > ReVAS'. Double-click on the ReVAS application to launch the ReVAS tool.
 
+See the [[GUI Overview]] and [[Workflow]] pages for more information about using the GUI.
+
 ## Downloading the files
 Follow this option if you want to download the files and experiment for your own purposes, but do not intend on contributing back features/improvements to our code base.
 1. Go to the [ReVAS repository GitHub page](https://github.com/lowvisionresearch/ReVAS) and press the green "Clone or download" button, followed by "Download ZIP".
