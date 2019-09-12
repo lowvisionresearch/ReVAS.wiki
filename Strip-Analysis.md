@@ -70,6 +70,13 @@ The grid spacing of the meshgrid applied to the correlation map (divided by 100)
 #### Create Stabilized Video `= Unchecked`
 If this box is checked, a video with the frames stabilized according to the eye position traces will also be created and saved to a file in the same location as the input video, but with `_stabilized` appended to the input file name, and it is saved as a `.avi` file type instead.
 
+### Additional Options
+#### Correlation Method `='mex'`
+(Option not available in the GUI at this time). Method to use for cross-correlation. You can choose from `'normxcorr'` for [Matlab's built-in normxcorr2](https://www.mathworks.com/help/images/ref/normxcorr2.html), `'mex'` for [opencv's correlation](https://docs.opencv.org/2.4/modules/imgproc/doc/object_detection.html?highlight=matchtemplate#matchtemplate), or `'fft'` for our [custom-implemented fast correlation method](https://en.wikipedia.org/wiki/Fast_Fourier_transform). 
+
+#### Downsample Factor = `1`
+(Option not available in the GUI at this time). (Option only implemented for the `fft` correlation method at this time.) If > 1, the reference frame and strips are shrunk by that factor prior to correlation. If < 1, every other pixel of the reference frame is kept (in a checkerboard-like pattern).
+
 ## Example
 Running the [demo video](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/sample10deg.avi) through the pipeline up to and including this module, using all default parameters.
 
