@@ -49,4 +49,4 @@ To run, follow these steps:
 
 3. Verify that it works by running the test script `testMatchTemplate.m` located in the same directory.
 
-The GPU version can be compiled similarly.
+The GPU version can be compiled similarly, except that the file is compiled via `mexOpenCV matchTemplateOCV_GPU.cpp -lgpu -lmwocvgpumex -largeArrayDims` on PC, or `mexOpenCV matchTemplateOCV_GPU.cpp -lmwgpu -lmwocvgpumex -largeArrayDims` on Linux/Mac. A GPU is required to compile the GPU version. The test script for this is [`testMatchTemplateGPU.m`](https://github.com/lowvisionresearch/ReVAS/blob/master/third_party/visionopencv/TemplateMatchingGPU/testMatchTemplateGPU.m).
