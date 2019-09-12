@@ -33,3 +33,9 @@ Follow this option if you want to contribute back features/improvements to our c
 2. Looking at your repository now (yourusername/ReVAS NOT lowvisionresearch/ReVAS), press the green "Clone or download" button, select the text, open your terminal, and type `git clone ` followed by the pasted text.
 3. If you are new to git, the data structures course at Berkeley has [an excellent reference](https://sp19.datastructur.es/materials/guides/using-git.html) that explains how to use it. Standard practice is to make a commit with a descriptive message for every functional change you make.
 4. If you want to contribute your pushed commits back to the main lowvisionresearch/ReVAS repository, you can make a pull request, which is a request to merge your code back in. Your request will have to be approved before it takes effect, and edits may be requested before approval.
+
+## Getting Started with Matlab
+If you're unfamiliar with the Matlab environment, you can get started by...
+1. Navigate Matlab so that your downloaded/cloned ReVAS directory is the current directory, and it indicates as such.
+2. In the Command Window, and all nested directories to the path by running the command `addpath(genpath(pwd))`.
+3. Finally, refer to the [example `demo/SampleRunner.m` script](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/SampleRunner.m) to see how the functions/modules are invoked and how a video can be sent through the pipeline with your desired parameters.
