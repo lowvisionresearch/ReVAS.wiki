@@ -46,7 +46,7 @@ If you're unfamiliar with the Matlab environment, you can get started by...
 It is possible that the provided files need to be recompiled for your computer. This can be accomplished by running the `make mex` command from the root of the repository in a terminal. (Note that `make mex` assumes the prerequisites in step 0 below are fulfilled already.) You can also do this process yourself manually as follows:
 To run, follow these steps:
 
-0. [Computer Vision Toolbox OpenCV Interface](https://www.mathworks.com/matlabcentral/fileexchange/47953-computer-vision-toolbox-opencv-interface) is a required add-on for compilation. You also need a compatible compiler: (see [troubleshooting](https://github.com/lowvisionresearch/ReVAS/wiki/Setup/_edit#troubleshooting) for more information)
+0. [Computer Vision Toolbox OpenCV Interface](https://www.mathworks.com/matlabcentral/fileexchange/47953-computer-vision-toolbox-opencv-interface) is a required add-on for compilation. You also need a compatible compiler: (see [troubleshooting](https://github.com/lowvisionresearch/ReVAS/wiki/Setup#troubleshooting)
     - Windows 64 bit: MS Visual Studio 2017 or MS Visual Studio 2015
     - Linux 64 bit: gcc-6.3 and above (g++)
     - Mac 64 bit: Xcode 9.0.0 and above (Clang++)
