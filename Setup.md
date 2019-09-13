@@ -51,4 +51,16 @@ To run, follow these steps:
 
 3. Verify that it works by running the test script `testMatchTemplate.m` located in the same directory.
 
-The GPU version can be compiled similarly, except that the file is compiled via `mexOpenCV matchTemplateOCV_GPU.cpp -lgpu -lmwocvgpumex -largeArrayDims` on PC, or `mexOpenCV matchTemplateOCV_GPU.cpp -lmwgpu -lmwocvgpumex -largeArrayDims` on Linux/Mac. A GPU is required to compile the GPU version. The test script for this is [`testMatchTemplateGPU.m`](https://github.com/lowvisionresearch/ReVAS/blob/master/third_party/visionopencv/TemplateMatchingGPU/testMatchTemplateGPU.m).
+4. The GPU version can be compiled similarly, except that the file is compiled via `mexOpenCV matchTemplateOCV_GPU.cpp -lgpu -lmwocvgpumex -largeArrayDims` on PC, or `mexOpenCV matchTemplateOCV_GPU.cpp -lmwgpu -lmwocvgpumex -largeArrayDims` on Linux/Mac. A GPU is required to compile the GPU version. The test script for this is [`testMatchTemplateGPU.m`](https://github.com/lowvisionresearch/ReVAS/blob/master/third_party/visionopencv/TemplateMatchingGPU/testMatchTemplateGPU.m).
+
+### Troubleshooting
+- If `mexOpenCV` is undefined, ensure the pre-built OpenCV libraries which are shipped with the 
+Computer Vision System Toolbox is installed. This can be done by typing `visionSupportPackages` into the command window of Matlab, and installing the [Computer Vision Toolbox OpenCV Interface](https://www.mathworks.com/matlabcentral/fileexchange/47953-computer-vision-toolbox-opencv-interface) add-on.
+- If you are missing a compatible compiler, ensure you have one of the following:
+    - Windows 64 bit: MS Visual Studio 2017 or MS Visual Studio 2015
+    - Linux 64 bit: gcc-6.3 and above (g++)
+    - Mac 64 bit: Xcode 9.0.0 and above (Clang++)
+- If you need additional help with setting up a compatible compiler, please view the related Matlab support pages:
+    - [Supported Compilers](https://www.mathworks.com/support/requirements/supported-compilers.html)
+    - [Choose a C++ Compiler](https://www.mathworks.com/help/matlab/matlab_external/choose-c-or-c-compilers.html)
+    - [Change Default Compiler](https://www.mathworks.com/help/matlab/matlab_external/changing-default-compiler.html)
