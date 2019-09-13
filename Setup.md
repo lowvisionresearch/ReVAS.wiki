@@ -43,7 +43,7 @@ If you're unfamiliar with the Matlab environment, you can get started by...
 3. Finally, refer to the [example `demo/SampleRunner.m` script](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/SampleRunner.m) to see how the functions/modules are invoked and how a video can be sent through the pipeline with your desired parameters.
 
 ## Mex File Compilation
-It is possible that the provided files need to be recompiled for your computer. You can do so as follows:
+It is possible that the provided files need to be recompiled for your computer. This can be accomplished by running the `make mex` command from the root of the repository in a terminal. You can also do this process yourself manually as follows:
 To run, follow these steps:
 1. Change your current working folder to [third_party/visionopencv/TemplateMatching](https://github.com/lowvisionresearch/ReVAS/tree/master/third_party/visionopencv/TemplateMatching) where source file [matchTemplateOCV.cpp](https://github.com/lowvisionresearch/ReVAS/blob/master/third_party/visionopencv/TemplateMatching/matchTemplateOCV.cpp) is located.
 
