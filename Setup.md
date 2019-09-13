@@ -43,8 +43,14 @@ If you're unfamiliar with the Matlab environment, you can get started by...
 3. Finally, refer to the [example `demo/SampleRunner.m` script](https://github.com/lowvisionresearch/ReVAS/blob/master/demo/SampleRunner.m) to see how the functions/modules are invoked and how a video can be sent through the pipeline with your desired parameters.
 
 ## Mex File Compilation
-It is possible that the provided files need to be recompiled for your computer. This can be accomplished by running the `make mex` command from the root of the repository in a terminal. You can also do this process yourself manually as follows:
+It is possible that the provided files need to be recompiled for your computer. This can be accomplished by running the `make mex` command from the root of the repository in a terminal. (Note that `make mex` assumes the prerequisites in step 0 below are fulfilled already.) You can also do this process yourself manually as follows:
 To run, follow these steps:
+
+0. [Computer Vision Toolbox OpenCV Interface](https://www.mathworks.com/matlabcentral/fileexchange/47953-computer-vision-toolbox-opencv-interface) is a required add-on for compilation. You also need a compatible compiler: (see [troubleshooting](https://github.com/lowvisionresearch/ReVAS/wiki/Setup/_edit#troubleshooting) for more information)
+    - Windows 64 bit: MS Visual Studio 2017 or MS Visual Studio 2015
+    - Linux 64 bit: gcc-6.3 and above (g++)
+    - Mac 64 bit: Xcode 9.0.0 and above (Clang++)
+
 1. Change your current working folder to [third_party/visionopencv/TemplateMatching](https://github.com/lowvisionresearch/ReVAS/tree/master/third_party/visionopencv/TemplateMatching) where source file [matchTemplateOCV.cpp](https://github.com/lowvisionresearch/ReVAS/blob/master/third_party/visionopencv/TemplateMatching/matchTemplateOCV.cpp) is located.
 
 2. Compile the MEX-file from the source file by running in the command window: `mexOpenCV matchTemplateOCV.cpp`
