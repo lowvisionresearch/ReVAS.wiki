@@ -68,7 +68,7 @@ The grid spacing of the meshgrid applied to the correlation map (divided by 100)
 
 ### Output Options
 #### Create Stabilized Video `= Unchecked`
-If this box is checked, a video with the frames stabilized according to the eye position traces will also be created and saved to a file in the same location as the input video, but with `_stabilized` appended to the input file name, and it is saved as a `.avi` file type instead.
+If this box is checked, a video with the frames stabilized according to the eye position traces will also be created and saved to a file in the same location as the input video, but with `_stabilized` appended to the input file name, and it is saved as a `.avi` file type instead. The size of the stabilized video is controlled by `parametersStructure.stabilizedVideoSizeMultiplier` (which can only be modified via scripting, not via the GUI at this time) (default value of 1.75x the size of the video).
 
 ### Additional Options
 #### Correlation Method `='mex'`
