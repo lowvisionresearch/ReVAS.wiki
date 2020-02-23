@@ -4,5 +4,5 @@ Retinal Video Analysis Suite: a utility for extracting eye position traces from 
 
 The paper associated with ReVAS can be found *here*.
 
-# How to cite?
+### How to cite?
 
