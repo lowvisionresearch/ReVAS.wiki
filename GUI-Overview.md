@@ -1,14 +1,10 @@
 ## ReVAS GUI Overview
 
-Here is an example view of the main GUI after running the `demo/tsloPipeline.mat` with `demo/tslo.avi` video.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-example.png)
-
-Below, you can find description of each graphical element. For reference, use the annotated blank GUI below. 
+Use the annotated blank GUI below for reference while reading the description of each graphical element. Jump to [Example view](#example-view) for a complete view.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-blank-annotated.png)
 
-# 0. Menu Bar
+## 0. Menu Bar
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/menu-bar.png)
 
@@ -29,81 +25,48 @@ Below, you can find description of each graphical element. For reference, use th
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/help-menu.png)
 
 
-1. File Selection panel
+## 1. File Selection panel
+Lists the queued files. Only the immediate parent folder and name of all files are shown. 
 
-
-2. Pipeline panel
+## 2. Pipeline panel
+Shows the current pipeline. Order matters here. Processing starts from the first module at the top and moves through subsequent modules. To modify the parameters of a module, double-click its name and make changes in the GUI that pops up. To save changes, use the `Pipeline` menu.
 		
-3. Global Flags panel
+## 3. Global Flags panel
+Allows setting some flags that affects all (or majority of) modules in the pipeline. Also allows easily enabling use of multiple cores or a CUDA enabled GPU on a computer (if available). Note that not all modules have the capacity to be run using a GPU. In addition, multi-core processing is done by analyzing different files by different cores. In other words, any given file is processed within the same CPU core, and there is no parallelization within a module. 
 
-4. Image panel
+## 4. Image panel
+Used to show images, i.e., frames from a video, reference frame, re-referencing result, retinal trajectory of a stimulus, etc.
 
-5. Eye motion panel
+## 5. Eye motion panel
+Used to show eye motion output in deg as a function time (sec).
 
-6. Peak value panel
+## 6. Peak value panel
+Shows the peak of normalized cross-correlation output for each strip. The red line represents the threshold criterion where values above indicate "good" samples.
 
-7. Motion amount panel
+## 7. Motion amount panel
+Shows the percentage motion between successive samples. The red line represents the threshold criterion where values below indicate "good" samples.
 
-8. Stimulus location panel
+## 8. Stimulus location panel
+Plots the position of stimulus in image coordinates (pixel units).
 
-9. Blink/bad frames panel
+## 9. Blink/bad frames panel
+Plots various image statistics for all frames of a video, along with some markers to indicate blink/bad frames.
 
-10. Log
+## 10. Log
+Displays a log all interactions by the user and processes done within a pipeline (while running). Double clicking the log opens up a larger window for more convenient review of the history.
 
-11. Run button
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-log.png)
 
-## Execute Overview
+## 11. Run button
+Runs the current pipeline for the *selected* files in `File Selection` panel. To run the pipeline for all files in the `File Selection` panel, use `Run` -> `All Files` menu.
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/execute.png)
+After running a pipeline by pressing the `Run` button, its appearance and behavior change. Now it becomes an `Abort` button, and the user can press that to prematurely stop a running pipeline. Some modules have for-loops with long loop-times. There are checks within those loops for premature abort operation, however, depending on a single loop time of a module, the `Abort` button may not act immediately. 
 
-1. Message Window: Messages are displayed here. During execution, this screen should output “Execution in Progress…” Other messages should be displayed as well when appropriate, such as end of execution or any errors.
+## 12. Status bar
+When the process is started by pressing the `Run` button, two orange lines appear in the `Status bar`, bottom one for indicating where we are in the list of selected files and upper one for indicating where we are in the pipeline for the current file that is being processed.
 
-2. Re-Configure: Press `Re-configure` to go back to configuration screen and change configurations. This cannot be pressed during execution.
+# Example view
 
-3. Save Log: Press `Save Log` to save log file. This cannot be pressed during execution. Option is disabled during parallelization.
+Here is an example view of the main GUI after running the `demo/tsloPipeline.mat` with `demo/tslo.avi` video.
 
-4. Abort: Press `Abort` to abort execution. Option is disabled during parallelization.
-
-5. Graph Window: Graph construction should be displayed in these two locations, if verbosity is enabled for a particular module.
-
-## Module Overview
-### Loading and Saving Configurations
-The following steps will demonstrate how to load and save configurations. (The trim configuration will be used as an example. These steps can be applied to the other configurations as well.)
-
-To save a configuration, first make sure it is enabled. To do this, simply press the button to the right of the module’s name to toggle it between its blue enabled state and white disabled state.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module1.png)
-
-Once the module is enabled, select the `Settings` button immediately to the right of the module button.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module2.png)
-
-The screen below should pop up in a new window. Change the parameters of the selected module to your preferences (for information on what each configuration does, see each Module's page, accessible via the sidebar). To save these parameters, press the `Save` button. Otherwise, press `Cancel`.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/modules/trim/trim.png)
-
-After making all the necessary changes to each configuration, go to the Toolbar at the top of the Configuration Screen and select `File > Save Configurations`.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module3.png)
-
-Select a location to save your configurations. The default name will be set to `configurations.mat`; you may change the name if you wish. Press `Save` to save your configurations.
-
-To load configurations, go to the Toolbar at the top of the Configuration Screen and select `File > Load Configurations`.
-
-Select the `.mat` file that corresponds to the configuration file that was saved before, and press `Open`. The configurations should be loaded.
-
-### Parallelization Option
-Before execution, you may choose to use the parallelization option to help speed up computation, if applicable to your device. To use the parallelization option, after selecting the input file, click on the `Parallelization` button.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module4.png)
-
-The Parallelization Options screen should pop up in a new window. There are two options: Multi-core Processing and GPU Computing. (**NOTE**: These options should only be selected if the computer has the capacity for them.)
-
-- Multi-core Processing: Utilizes multiple cores in your CPU to speed up computation. Only certain modules have the capacity for parallel computing.
-- Allow GPU Computing: For certain modules, if a Graphical Processing Unit is available, enabling this option transfers data to and performs computation on the GPU, which can result in faster computation.
-
-To select either option, simply check the box next to it. Press `Save` to confirm these changes, or press `Cancel` to go back.
-
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/module5.png)
-
-After selecting these options, press `Execute` to begin the analysis with Parallelization.
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-example.png)
