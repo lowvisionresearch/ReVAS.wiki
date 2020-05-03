@@ -1,5 +1,3 @@
-## ReVAS GUI Overview
-
 Use the annotated blank GUI below for reference while reading the description of each graphical element. Jump to [Example view](#example-view) for a complete view.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-blank-annotated.png)
