@@ -1,25 +1,56 @@
-## Configuration Overview
+## ReVAS GUI Overview
 
-![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/config.png)
+Here is an example view of the main GUI after running the `demo/tsloPipeline.mat` with `demo/tslo.avi` video.
 
-1. Input Videos: Options for the type of input video.
-    - Raw
-    - Trimmed
-    - Stimulus Removed
-    - Gamma Scaled
-    - Bandpass Filtered
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-example.png)
+
+Below, you can find description of each graphical element. For reference, use the annotated blank GUI below. 
+
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-blank-annotated.png)
+
+# 0. Menu Bar
+
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/menu-bar.png)
+
+* `File` : Allows selection of various types of videos. This operation adds files to a processing queue. Selecting a file via this menu does not mean that file will be processed. You need to select a file in the File Selection panel after adding it to the queue or go to `Run -> All Files` menu to process it. File menu also allows loading last used list of files.
+
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/file-menu.png)
+
+* `Pipeline` : Allows creating a new processing pipeline, or loading/editing/saving an existing one. Also allows loading last used list of files.
+
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/pipeline-menu.png)
+
+* `Run` : Runs pipeline for the selected files, or for all queued files. 
+
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/run-menu.png)
+
+* `Help` : Provides links for documentation, issue reporting, and copyright/author information. 
+
+![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/help-menu.png)
+
+
+1. File Selection panel
+
+
+2. Pipeline panel
 		
-2. Select Files: Opens a menu to select the input video. Overwrites previously selected videos (if another video has already been selected).
-		
-3. Display Window: Displays the name of the selected input video.
+3. Global Flags panel
 
-4. Parallelization: Opens menu for parallelization options.
+4. Image panel
 
-5. Enable / Disable Modules: Options to enable or disable modules (click button to enable or disable). Blue indicates enabled, white indicates disabled.
+5. Eye motion panel
 
-6. Configure Modules: Press to configure values for particular feature.
+6. Peak value panel
 
-7. Execute: Press to execute video analysis.
+7. Motion amount panel
+
+8. Stimulus location panel
+
+9. Blink/bad frames panel
+
+10. Log
+
+11. Run button
 
 ## Execute Overview
 
