@@ -2,6 +2,7 @@
 - [[Setup]]
 - [[GUI Overview]]
 - [[Workflow]]
+- [[Module Guidelines]]
 
 **Modules**
 - [[Trim]]
