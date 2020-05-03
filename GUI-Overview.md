@@ -30,7 +30,11 @@ Lists the queued files. Only the immediate parent folder and name of all files a
 Shows the current pipeline. Order matters here. Processing starts from the first module at the top and moves through subsequent modules. To modify the parameters of a module, double-click its name and make changes in the GUI that pops up. To save changes, use the `Pipeline` menu.
 		
 ## 3. Global Flags panel
-Allows setting some flags that affects all (or majority of) modules in the pipeline. Also allows easily enabling use of multiple cores or a CUDA enabled GPU on a computer (if available). Note that not all modules have the capacity to be run using a GPU. In addition, multi-core processing is done by analyzing different files by different cores. In other words, any given file is processed within the same CPU core, and there is no parallelization within a module. 
+Allows setting some flags that affects all (or majority of) modules in the pipeline. Also allows easily enabling use of multiple cores or a CUDA enabled GPU on a computer (if available). 
+
+Note that not all modules have the capacity to be run using a GPU. In addition, multi-core processing is done by analyzing different files by different cores. In other words, any given file is processed within the same CPU core, and there is no parallelization within a single module. 
+
+`inMemory` option is useful for slightly improving processing speed to avoid writing the output of each module to a new file and reading from this new file in the subsequent module. When enabled, only the output of final module is written to a file. The file name is constructed as usual with keywords of all modules in the pipeline, followed by `_inmemory` keyword. `_inmemory` files can also be read into ReVAS using `File` -> `In Memory` menu to perform further processing with them.
 
 ## 4. Image panel
 Used to show images, i.e., frames from a video, reference frame, re-referencing result, retinal trajectory of a stimulus, etc.
@@ -48,7 +52,7 @@ Shows the percentage motion between successive samples. The red line represents 
 Plots the position of stimulus in image coordinates (pixel units).
 
 ## 9. Blink/bad frames panel
-Plots various image statistics for all frames of a video, along with some markers to indicate blink/bad frames.
+Plots various image statistics for all frames of a video, along with some markers to indicate blink/bad frames. A custom algorithm which uses these statistics to detect bad frames (where participants blinked or image quality degraded significantly for some reason). Detected frame numbers are propagated across the pipeline to save processing time.
 
 ## 10. Log
 Displays a log all interactions by the user and processes done within a pipeline (while running). Double clicking the log opens up a larger window for more convenient review of the history.
