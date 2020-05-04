@@ -34,7 +34,7 @@ The second step is to load an existing pipeline or create one from scratch using
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/pipeline-menu.png)
 
-*Note*: When a new module is created, its connectivity rules, file extension keyword, default values and validation functions for its parameters **must** be added to the `GetDefaults.m` function under `utils/` folder.
+**Note**: When a new module is created, its connectivity rules, file extension keyword, default values and validation functions for its parameters **must** be added to the `GetDefaults.m` function under `utils/` folder.
 
 The connectivity matrix for the available modules as of 5/2020 is given below. Modules given in rows can come *before* those listed on columns. For instance, the `StripAnalysis` module can be placed before `None` (i.e., `StripAnalysis` can be the final module of the pipeline), 'MakeReference', 'Pix2Deg', and 'Re-reference'. To see which modules can be inserted before a given module, the corresponding column can be read. Following the same example, `StripAnalysis` can be preceded by `None` (i.e., it can be the first module of a pipeline), `Trim`, `RemoveStimulus`, `FindBlinks`, `ContrastEnhancement` (or `GammaCorrect`), `BandpassFilter`, and `MakeReference` modules. Note that connectivity matrix is not symmetrical. 
 
@@ -70,17 +70,25 @@ The third step is setting global flags, i.e., high-level settings which might af
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/revas-main-gui-flags.png)
 
-* Visualize results?  
+* `Visualize results?`
 1. `yes`: first level of visualization for each module (if available)
 2. `no`: no visualization,
 3. `module`: leave visualization level to individual modules (user needs to set this setting for each module individually to desired effect).
-* inMemory: enable it if you don't want to save output of each module to a separate file. 
-* enableGPU: enable it to use CUDA enabled GPU wherever applicable. If there is no supported GPU on a system, this option will not be available.
-* enableParallel: enable it to use multiple cores on the computer. Parallelization is done at input level, so this saves time only when you have multiple files to analyze. When enabled it uses the default parallelization profile for your MATLAB.
-* saveLog: Enable to save all messages that appear in the log box (and also in command line) to a text file. This file is always located at `gui/log.txt`. 
+* `inMemory`: enable it if you don't want to save output of each module to a separate file. 
+* `enableGPU`: enable it to use CUDA enabled GPU wherever applicable. If there is no supported GPU on a system, this option will not be available.
+* `enableParallel`: enable it to use multiple cores on the computer. Parallelization is done at input level, so this saves time only when you have multiple files to analyze. When enabled it uses the default parallelization profile for your MATLAB.
+* `saveLog`: Enable to save all messages that appear in the log box (and also in command line) to a text file. This file is always located at `gui/log.txt`. 
 
-*Note*: It is recommended to clear up this file from time to time since it keeps appending messages and currently there is no check for file size. Especially when reporting issues, please delete this file, then repeat the steps to produce the issue, and attach the log file to your issue ticket.
+**Note**: It is recommended to clear up this file from time to time since it keeps appending messages and currently there is no check for file size. Especially when reporting issues, please delete this file, then repeat the steps to produce the issue, and attach the log file to your issue ticket.
 
 ## 4. Execution
 
-Once everything has been configured to your preferences, press the `Run` button. This action runs the pipeline for only the selected files under the `File Selection` panel. To run for all files in that panel, use `Run` -> `All files` menu. Once the process starts, the 'Run' button text changes to `Abort` and can be used to prematurely stop execution (may not be available while using parallelization). Execution will stop as soon as it is able to, and a message should appear in the message window.
+Once everything has been configured to your preferences, press the `Run` button. This action runs the pipeline for only the selected files under the `File Selection` panel. To run for all files in that panel, use `Run` -> `All files` menu. 
+
+Once the process starts, the 'Run' button text changes to `Abort` and can be used to prematurely stop execution (may not be available while using parallelization). Execution will stop as soon as it is able to, and a message should appear in the message window. 
+
+After processing is completed successfully, inspect the log box for error messages. If satisfied, consider saving your pipeline for future use and sharing it with others. If the results are not satisfactory, go back to Step 2 and modify your pipeline (either by re-adjusting parameters of some modules, or adding/removing modules).
+
+Enjoy!
+
+
