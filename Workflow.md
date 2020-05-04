@@ -71,9 +71,9 @@ The third step is setting global flags, i.e., high-level settings which might af
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/workflow/revas-main-gui-flags.png)
 
 * `Visualize results?`
-1. `yes`: first level of visualization for each module (if available)
-2. `no`: no visualization,
-3. `module`: leave visualization level to individual modules (user needs to set this setting for each module individually to desired effect).
+    - `yes`: first level of visualization for each module (if available)
+    - `no`: no visualization,
+    - `module`: leave visualization level to individual modules (user needs to set this setting for each module individually to desired effect).
 * `inMemory`: enable it if you don't want to save output of each module to a separate file. 
 * `enableGPU`: enable it to use CUDA enabled GPU wherever applicable. If there is no supported GPU on a system, this option will not be available.
 * `enableParallel`: enable it to use multiple cores on the computer. Parallelization is done at input level, so this saves time only when you have multiple files to analyze. When enabled it uses the default parallelization profile for your MATLAB.
