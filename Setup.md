@@ -1,4 +1,3 @@
-# Installation 
 ## Downloading the files
 Follow this option if you want to download the files and experiment for your own purposes, but do not intend on contributing back features/improvements to our code base.
 1. Go to the [ReVAS repository GitHub page](https://github.com/lowvisionresearch/ReVAS) and press the green "Clone or download" button, followed by "Download ZIP".
