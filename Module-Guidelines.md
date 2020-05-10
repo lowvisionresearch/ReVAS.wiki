@@ -1,6 +1,6 @@
 The goal of this document is to demonstrate how to add a new module to ReVAS. If you don't have time to read it all, jump to Summary of Guidelines.
 
-### Input arguments
+## Input arguments
 
 Each module in ReVAS must have two input arguments. The first one (also referred to as primary input) must be a full path to a file (video, or .mat file) or an input array (3D array for videos, 2D array for position, etc.). The second argument (secondary input) must be a `params` structure, which defines the parameters to be used in this particular module. The `params` structure can have any number or type of fields, however it must have at least an `overwrite` field, which will determine whether or not the output of the module will be written to a file. 
 
@@ -8,7 +8,7 @@ Depending on the type of operation that our new module will do, there might be a
 
 If we want to use the ReVAS GUI to show some progress or visualize the output of our module, we must add a field called `enableVerbosity` to `params` structure, along with the `axesHandles` field, indicating which axes object(s) will be used to do the visualization. 
 
-### Output arguments
+## Output arguments
 
 Each ReVAS module must have at least two output arguments. The first output argument (also referred to as primary output) is used as an input to the next module in the pipeline, therefore, a decision has to be made here. If the immediate output of our module is going to be fed into the next module in the pipeline, then this output variable (i.e., processed video, extracted motion, filtered motion, etc.) can be passed to the first output argument. If this module only acts like an intermediate processing step (e.g., creating a reference frame but passing the input video to the next module untouched), then first output argument must be the same as the first input argument and the primary product of the current module must be passed onto subsequent modules via the `params` structure.
 
@@ -16,7 +16,7 @@ The second output argument must be the `params` structure. This is (1) to enable
 
 Finally, a module might have three or more output arguments. MATLAB's `varargout` must be used for modules with more than two output arguments.
 
-### Module types
+## Module types
 
 Conceptually, there are three types of modules. 
 
@@ -32,15 +32,49 @@ The following table classifies existing ReVAS modules into these different types
 | --- | --- | --- |
 | <ul><li>`TrimVideo.m`</li> <li>`GammaCorrect.m`</li> <li>`BandpassFilter.m`</li> <li>`ReReference.m`</li> <li>`FilterEyePosition.m`</li> <li>`Pixel2Degree.m`</li> <li>`Degree2Pixel.m`</li> </ul> | <ul><li>`FindBlinkFrames.m`</li> <li>`MakeReference.m`</li> <li>`FindSaccadesAndDrifts.m`</li></ul> | <ul><li>`RemoveStimuli.m`</li> <li>`StripAnalysis.m`</li></ul>  |
 
-### A step-by-step guide to adding a new module
+## A step-by-step guide to adding a new module
 
-We want to create a new module. Let us assume that this module takes in a video, inverts colors of each frame, and selects one of its frames as a reference frame. We will call this new module `DummyModule.m`. 
+We want to create a new module. Let us assume that this module takes in a video, inverts colors of each frame, and randomly selects one of its frames as a reference frame. We will call this new module `DummyModule.m`. Conceptually, it is going to be a **Hybrid module**. Although it may not make much sense, for the sake of demonstration, we will return the selected frame as third output argument as well.
 
-> Note that there is already a module called `MakeReference.m` in ReVAS to create a reference frame, however, it has limitations and definitely a lot of room for improvement. Therefore, one might want to implement their existing and arguable better reference frame synthesis module, and incorporate it into ReVAS. This example walks through all the steps needed to achieve this.
+> Note that there is already a module called `MakeReference.m` in ReVAS to create a reference frame, however, it has limitations and definitely a lot of room for improvement. Therefore, one might want to implement their existing and arguable better reference frame synthesis module, and incorporate it into ReVAS. 
 
+### Function declaration and header
 
+```matlab
+function [inputVideo, params, varargout] = DummyModule(inputVideo, params)
+%[inputVideo, params, varargout] = DummyModule(inputVideo, params)
+%
+%   This is a dummy module, used to demonstrate how to add a new module to
+%   ReVAS.
+```
 
+### Determine input type
 
+```matlab
+
+if ischar(inputVideo)
+    % A path was passed in.
+    % Read the video and once finished with this module, write the result.
+    writeResult = true;
+else
+    % A video matrix was passed in.
+    % Do not write the result; return it instead.
+    writeResult = false;
+end
+```
+
+### Validate parameters & set to defaults if not specified
+
+```matlab
+if nargin < 2 
+    params = struct;
+end
+
+% validate params
+[~,callerStr] = fileparts(mfilename);
+[default, validate] = GetDefaults(callerStr);
+params = ValidateField(params,default,validate,callerStr);
+```
 
 
 
