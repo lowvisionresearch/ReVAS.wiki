@@ -63,7 +63,7 @@ If a pipeline is already loaded to the main GUI, the parameters of its modules c
 
 If a give pipeline produces satisfactory results, users can save it to a file by using `Pipeline` -> `Save` menu. If there is no filename associated with the current pipeline, this operation acts identical to `Save As` where a dialog box appears for user to enter a file name and select a destination folder for the pipeline. Once a pipeline is associated with a file path, subsequent `Save` operations silently overwrite the same pipeline file.
 
-For a full list of what each module does, refer to the individual Module documentations via the sidebar of this Wiki.
+For a full description of what each module does and usage examples, refer to the function headers of individual modules. 
 
 ## 3. Global flags
 The third step is setting global flags, i.e., high-level settings which might affect all modules (e.g., visualization), or settings that are made available at this stage for convenience and clarity (e.g., parallelization, GPU, etc.). 
