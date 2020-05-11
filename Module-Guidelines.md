@@ -1,4 +1,4 @@
-The goal of this document is to demonstrate how to add a new module to ReVAS. If you don't have time to read it all, jump to Summary of Guidelines.
+The goal of this document is to demonstrate how to add a new module to ReVAS. If you don't have time to read it all, jump to [Summary](#summary). If a new module is contributed to ReVAS without conforming to these guidelines, it will not be merged to master branch (pull request will be rejected).
 
 ## Input arguments
 
@@ -34,23 +34,67 @@ The following table classifies existing ReVAS modules into these different types
 
 ## A step-by-step guide to adding a new module
 
-We want to create a new **Hybrid** module. Let us assume that this module takes in a video, inverts pixel values of each frame (just for the sake of an example), and randomly selects one of its frames as a reference frame. We will call this new module `DummyModule.m`. Conceptually, it is going to be a **Hybrid module**. Although it may not make much sense, for the sake of demonstration, we will return the selected frame as third output argument as well.
-
-> Note that there is already a module called `MakeReference.m` in ReVAS to create a reference frame, however, it has limitations and definitely a lot of room for improvement. Therefore, one might want to implement their existing and arguable better reference frame synthesis module, and incorporate it into ReVAS. 
+We want to create a new **Hybrid** module. Let us assume that this module takes in a video, inverts pixel values of each frame (just for the sake of an example), and randomly selects one of its frames and returns that frame and its frame number as additional outputs. If the first input is a path to a video, first output is also a path but to the processed video. In this case, additional outputs are written to a .mat file. If the first input is a 3D video array, the first output is also a 3D array containing the processed video. In this scenario, the randomly selected frame is returned as a field in `params` and its frame number is returned as the third output argument via `varargout`. We will call this new module `DummyModule.m`. Conceptually, it is going to be a **Hybrid module**. 
 
 ### Function declaration and header
 
+ReVAS modules has to follow the input/output argument guidelines mentioned above. In addition, all modules must have a function header with the following style. 
+* Function name with all input and output arguments.
+* A brief description of what the module does.
+* Input/output parameters and their meanings, types, default values, constraints.
+* Example usage (optional)
+
 ```matlab
-function [inputVideo, params, varargout] = DummyModule(inputVideo, params)
-%[inputVideo, params, varargout] = DummyModule(inputVideo, params)
+function [outputVideo, params, varargout] = DummyModule(inputVideo, params)
+%[outputVideo, params, varargout] = DummyModule(inputVideo, params)
 %
 %   This is a dummy module, used to demonstrate how to add a new module to
-%   ReVAS.
+%   ReVAS. Please see the wiki page at
+%   https://github.com/lowvisionresearch/ReVAS/wiki/Module-Guidelines. It
+%   takes a video (or a path to it) as first input, inverts pixel values of
+%   the video and returns the modified video (or its new path) as output.
+%
+%   -----------------------------------
+%   Input
+%   -----------------------------------
+%   |inputVideo| is the path to the video or a matrix representation of the
+%   video that is already loaded into memory.
+%
+%   |params| is a struct as specified below.
+%
+%   -----------------------------------
+%   Fields of the |params| 
+%   -----------------------------------
+%
+%   overwrite         : set to true to overwrite existing files. Set to 
+%                       false to params.abort the function call if the files
+%                       already exist. (default false)
+%   enableVerbosity   : set to true to report back plots during execution.(
+%                       default false)
+%   badFrames         : vector containing the frame numbers of the blink 
+%                       frames. (default [])
+%   axesHandles       : axes handle for giving feedback. if not provided, 
+%                       new figures are created. (relevant only when
+%                       enableVerbosity is true)
+%
+%   -----------------------------------
+%   Output
+%   -----------------------------------
+%   |outputVideo| is the processed video (or full path to it).
+%
+%   |params| structure, including a new field called `randomFrame`.
+%
+%   |varargout| is a variable output argument holder.
+%   varargout{1} = randomFrameNumber, the frame number of the randomly 
+%   selected video array
+% 
 ```
 
 ### Determine input type
 
-All modules in ReVAS determine whether the output will be written to a new file, or it will be returned as an output argument by looking at the variable type of the first input argument. In this example, `inputVideo` is our primary input. If first input is not specified, then the module will error out. 
+All modules in ReVAS determine whether the output will be written to a new file by checking the variable type of its first input argument. If it is a character array, it is likely a full path to the file to be processed, and the output of this module will be written to a new file (with current module suffix appended to file name). In this case, the first output argument will be the full path the new file written by this module. 
+
+If the first input is an array (3D array for video input, 2D for eye motion traces), the output will not be written to a file but instead returned as first output argument. In this example, `inputVideo` is our primary input. The following block of code checks its type and sets a flag. If first input is not specified, then the module errors out. 
 
 ```matlab
 
@@ -84,12 +128,9 @@ Of course, this assumes that you defined fields, default values, and validation 
 
 ```matlab
 function [default, validate, before, after, keyword, axesHandles] = GetDefaults(module)
-
 . 
 .
 .
-
-
 switch module
     
     case 'dummymodule'
@@ -171,17 +212,19 @@ Available axes objects are given in the table below, numbers refer to the annota
 
 ```matlab
    % list which modules can preceed or succeed this one
-   before = {'degree2pixel','stripanalysis'};
+   before = {'none','trimvideo','stripanalysis'};
    after = {'none','stripanalysis'};
 ```
 
 * `before` is a cell array of module names. These modules can come before our `DummyModule.m` in the pipeline.
 * `after` is also a cell array of modules that can succeed our new module.
 
+> Adding `'none'` to `before` means that this module can be the first module of a pipeline (i.e., there can be nothing before it). Likewise, adding `'none'` to `after` means that this module can be the last module of a pipeline. 
+
 4. Finally, we choose a keyword for our new module. This keyword will be appended to input file name when saving the output of our module. So choose something short but meaningful. 
 
 
-### Detect ReVAS mode
+### Detect ReVAS mode and handle GUI specific settings
 
 When creating a module for ReVAS, keep in mind that it will be used both with and without GUI. In GUI mode, we use specific user interface elements; axes objects for visualization, text box objects for displaying messages/logs, push/toggle button objects to interrupt processing. A perfect UI design completely separates the GUI from actual processing routines. However, ReVAS is imperfect in the sense that depending on in which mode it operates (as a toolbox or an app with a GUI), it may need additional input. As of 5/11/2020, the only extra input ReVAS modules have to look for are `logBox` and `abort` fields under `params` structure. If a module is called from ReVAS GUI, the `params` structure will have these two fields to enable the module to write to log box (number 10 in the annotated figure above) and to allow user to prematurely end (abort) the processing by pressing a push button. This is handled with the code block below. 
 
@@ -205,6 +248,8 @@ end
 ```
 
 ### Handle visualization options
+
+Next, we handle visualization options and axes objects. Take a look at the following block of code. 
 
 ```matlab
 %% Handle verbosity 
@@ -231,3 +276,215 @@ if params.enableVerbosity
     tb.Visible = 'on';
 end
 ```
+
+First part is an *optional* conversion of `enableVerbosity` parameter to a number. Second, we check if `axesHandles` is empty, and if so (which is usually the case in non-GUI usage of ReVAS), we create a figure and axes object. Finally, we clear the axes since same axes object might be used previously by another module and its contents may need to be cleared. 
+
+### Overwrite scenarios
+
+Last step before we get to the actual processing this module will perform, we need to handle overwrite scenarios. Take a look at the code below.
+
+```matlab
+%% Handle overwrite scenarios.
+if writeResult
+    outputVideoPath = Filename(inputVideo, 'dummy');
+    matFilePath = Filename(inputVideo, 'randomframe');
+    params.outputVideoPath = outputVideoPath;
+    params.matFilePath = outputVideoPath;
+    
+    if ~exist(outputVideoPath, 'file')
+        % left blank to continue without issuing RevasMessage in this case
+    elseif ~params.overwrite
+        RevasMessage(['DummyModule() did not execute because it would overwrite existing file. (' outputVideoPath ')'], logBox);
+        RevasMessage('DummyModule() is returning results from existing file.',logBox); 
+        
+        % try loading existing file contents
+        load(matFilePath,'randomFrame','randomFrameNumber');
+        params.randomFrame = randomFrame;
+        if nargout > 2
+            varargout{1} = randomFrameNumber;
+        end
+        return;
+    else
+        RevasMessage(['DummyModule() is proceeding and overwriting an existing file. (' outputVideoPath ')'], logBox);  
+    end
+else
+    outputVideoPath = [];
+    matFilePath = [];
+end
+```
+
+Now, let's dissect this to understand what it does. First, if `writeResult` flag is set to false above in [Determine input type](#determine-input-type), output of this module will not be written to a file and therefore, `outputVideoPath` is empty. On the other hand, if `writeResult` is true, then we append the input file path with our module's keyword (defined in `GetDefaults.m`) and extension by calling the `Filename.m` function. We also store this new path in a filed under `params` structure. We do the same for additional file (`matFilePath`) to be used for saving additional outputs. So far we covered the following lines.
+
+```matlab
+if writeResult
+    outputVideoPath = Filename(inputVideo, 'dummy');
+    matFilePath = Filename(inputVideo, 'randomframe');
+    params.outputVideoPath = outputVideoPath;
+    params.matFilePath = outputVideoPath;
+.
+.
+. 
+    end
+else
+    outputVideoPath = [];
+    matFilePath = [];
+end
+```
+
+Now, let's diverge a little and see what we need add to `Filename.m` function for our module. `Filename.m` is the second of the two functions (the other one is `GetDefaults.m`) that must be modified for any new module. It can be used to (1) create new file paths for a given module, (2) get the keyword (suffix) of a module given its name, or (3) get the module name given its keyword. We added the following block of code to `Filename.m` for our `DummyModule.m`.
+
+```matlab
+function [outputFilePath, keyword, module] = Filename(inputFilePath, moduleToApply, varargin)
+.
+.
+.
+switch lower(moduleToApply)
+    case {'dummy','dummymodule'}
+        keyword = 'dummy';
+        module = 'dummymodule';
+        outputFilePath = fullfile(inputDir, [inputFileName '_' keyword inputExtension]);
+    case 'randomframe'
+        keyword = 'randomframe';
+        module = 'dummymodule';
+        outputFilePath = fullfile(inputDir, [inputFileName '_' keyword '.mat']);
+```
+
+> Note that only **Hybrid** modules need two separate `case` statements in `Filename.m`. One for primary output (e.g., video path) and another for saving additional outputs. **Core** and **Bypass** modules need only one case statement. In our example, we want `DummyModule.m` to return a randomly selected frame and its frame number in a separate file (when write out is enabled). We specify the file keyword (or suffix) for this additional output file in `Filename.m` function (not in `GetDefaults.m`). In a future release of ReVAS, these two functions may be consolidated into a single function. Check out `RemoveStimuli.m` and its entries in `Filename.m` and `GetDefaults.m` for another example.
+
+Going back to handling overwrite scenarios, the next stop is check if a file exists with the full path specified in `outputVideoPath`. If it doesn't exist, proceed without doing anything else. If the file exists and `overwrite` field is set to true, print a message (to command line and also to `logBox` in GUI mode) since we will overwrite that file.  
+
+```matlab
+    if ~exist(outputVideoPath, 'file')
+        % left blank to continue without issuing RevasMessage in this case
+    elseif ~params.overwrite
+    .
+    .
+    .
+    else
+        RevasMessage(['DummyModule() is proceeding and overwriting an existing file. (' outputVideoPath ')'], logBox);  
+    end
+```
+
+Finally, the part where `overwrite` is set to false. This part should be handled with care, especially for **Bypass** and **Hybrid** modules, where in addition to the primary output, one or more additional outputs (also referred to as intermediate or auxiliary parameters) are returned. If `outputVideoPath` exists and `overwrite` is false, our module will simply load the contents of that file and return them instead. Before doing that, we also print out some messages to let the user know that results are loaded from an existing file. 
+
+```matlab
+        RevasMessage(['DummyModule() did not execute because it would overwrite existing file. (' outputVideoPath ')'], logBox);
+        RevasMessage('DummyModule() is returning results from existing file.',logBox); 
+        
+        % try loading existing file contents
+        load(matFilePath,'randomFrame','randomFrameNumber');
+        params.randomFrame = randomFrame;
+        if nargout > 2
+            varargout{1} = randomFrameNumber;
+        end
+        
+        return;
+```
+
+Note that if this was a **Core** module (such as `TrimVideo.m` or `BandpassFilter.m`), and if `outputVideoPath` exists and `overwrite` is false, we don't load the existing file and return that as an array. We simply return the `outputVideoPath`. 
+
+### Main logic of the module
+
+Here, we implement the operations that our module will perform. This part is completely up to the programmer/designer of the module, assuming that he/she will follow some basic programming guidelines (some specific to MATLAB). These guidelines are in short:
+* Use sensible variable names with Camel case.
+* Insert comments where necessary to explain what each part of the code does.
+* Break down code into smaller sections (using `%% `) or sub-functions to improve readability and versatility. 
+* Use vector operations as much as possible instead of for/while loops.
+* Use white space generously but cleverly to avoid clutter
+
+The following code block shows the main logic of our `DummyModule.m`. 
+* It creates video reader and writer objects (if necessary), 
+* handles `badFrames` using a utility function of ReVAS `HandleBadFrames.m` (which is **the** method to be used to handle this field, if it exists, in any module), 
+* selects a random number from 1:`numberOfFrames`,
+* goes over each frame, inverts pixel values, visualizes output if requested, and saves them in a new file or array,
+* assigns the randomly selected frame to a new array,
+* writes out `randomFrame` and `randomFrameNumber` in `matFilePath` and exits.
+
+
+```matlab
+%% Create a reader object if needed and get some info on video
+
+if writeResult
+    writer = VideoWriter(outputVideoPath, 'Grayscale AVI');
+    open(writer);
+
+    % Determine dimensions of video.
+    reader = VideoReader(inputVideo);
+    params.frameRate = reader.FrameRate;
+    numberOfFrames = reader.FrameRate * reader.Duration;
+    
+else
+    [height, width, numberOfFrames] = size(inputVideo); 
+    
+    % preallocate the output video array
+    outputVideo = zeros(height, width, numberOfFrames-sum(params.badFrames),'uint8');
+end
+
+
+%% badFrames handling
+params = HandleBadFrames(numberOfFrames, params, callerStr);
+
+%% select a frame randomly
+randomFrameNumber = randi(numberOfFrames,1);
+
+%% Write out new video or return a 3D array
+
+% Read, invert, and write frame by frame.
+for fr = 1:numberOfFrames
+    if ~params.abort.Value
+
+        % get next frame
+        if writeResult
+            frame = readFrame(reader);
+            if ndims(frame) == 3
+                frame = rgb2gray(frame);
+            end
+        else
+            frame = inputVideo(:,:, fr);
+        end
+
+        % if it's a blink frame, skip it.
+        if params.skipFrame(fr)
+            continue;
+        end
+
+        % invert pixel values
+        frame = 255 - frame;
+        
+        % get random frame if it is the right frame number
+        if randomFrameNumber == fr
+            randomFrame = frame;
+        end
+
+        % visualize
+        if (params.enableVerbosity == 1 && fr == 1) || params.enableVerbosity > 1
+            axes(params.axesHandles(1)); %#ok<LAXES>
+            if fr == 1
+                imh = imshow(frame,'border','tight');
+            else
+                imh.CData = frame;
+            end
+            title(params.axesHandles(1),sprintf('Inverting frames. %d out of %d',fr, numberOfFrames));
+        end
+
+        % write out
+        if writeResult
+            writeVideo(writer, frame);
+        else
+            nextFrameNumber = sum(~params.badFrames(1:fr));
+            outputVideo(:, :, nextFrameNumber) = frame; 
+        end
+    else 
+        break;
+    end
+    
+    if isGUI
+        pause(.02);
+    end
+end % end of video
+```
+
+
+## Summary
+
+* Each 
