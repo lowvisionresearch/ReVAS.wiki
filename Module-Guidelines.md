@@ -16,6 +16,10 @@ The second output argument must be the `params` structure. This is (1) to enable
 
 Finally, a module might have three or more output arguments. MATLAB's `varargout` must be used for modules with more than two output arguments.
 
+## Unit testing
+
+Each module in ReVAS must have a tester function. These functions must be located in `testing/` folder and must have a name with the following format, `Tester_<module-name>.m`. Each tester should have at least two different scenarios (one with file input and another with array input) but more tests are strongly encouraged. Demo videos under `demo/` folder can be used in a tester. The output of a tester function must be a logical flag (true/false). For examples and style guidelines or inspirations, check out the available testers. 
+
 ## Module types
 
 Conceptually, there are three types of modules. 
