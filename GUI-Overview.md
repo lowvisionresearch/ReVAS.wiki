@@ -1,3 +1,5 @@
+## GUI Overview
+
 Use the annotated blank GUI below for reference while reading the description of each graphical element. Jump to [Example view](#example-view) for a complete view.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-blank-annotated.png)
@@ -72,3 +74,5 @@ When the process is started by pressing the `Run` button, two orange lines appea
 Here is an example view of the main GUI after running the `demo/tsloPipeline.mat` with `demo/tslo.avi` video.
 
 ![](https://github.com/lowvisionresearch/ReVASDocumentationAssets/blob/master/revas/gui/revas-main-gui-example.png)
+
+[Go to top](#gui-overview)
