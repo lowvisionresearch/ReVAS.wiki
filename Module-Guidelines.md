@@ -1,4 +1,20 @@
-The goal of this document is to demonstrate how to add a new module to ReVAS. If you don't have time to read it all, jump to [Summary](#summary). If a new module is contributed to ReVAS without conforming to these guidelines, it will not be merged to master branch (pull request will be rejected).
+The goal of this document is to describe the requirements of adding a new module to ReVAS. It includes a step-by-step instructions for creating a new module following these guidelines. If a new module is contributed to ReVAS without conforming to these guidelines, it will not be merged to master branch (pull request will be rejected).
+
+## Table of Contents
+
+* [Input arguments](#input-arguments)
+* [Output arguments](#output-arguments)
+* [Unit testing](#unit-testing)
+* [Module types](#module-types)
+* [A step-by-step guide to creating a new module](#a-step-by-step-guide-to-creating-a-new-module)
+  - [Function declaration and header](#function-declaration-and-header)
+  - [Determine input type](#determine-input-type)
+  - [Validate parameters and set defaults](#validate-parameters-and-set-defaults)
+  - [Handle GUI specific settings](#handle-GUI-specific-settings)
+  - [Handle visualization options](#handle-visualization-options)
+  - [Overwrite scenarios](#overwrite-scenarios)
+  - [Main logic of the module](#main-logic-of-the-module)
+* [Writing a unit tester](#writing-a-unit-tester)
 
 ## Input arguments
 
@@ -20,15 +36,17 @@ Finally, a module might have three or more output arguments. MATLAB's `varargout
 
 Each module in ReVAS must have a tester function. These functions must be located in `testing/` folder and must have a name with the following format, `Tester_<module-name>.m`. Each tester should have at least two different scenarios (one with file input and another with array input) but more tests are strongly encouraged. Demo videos under `demo/` folder can be used in a tester. The output of a tester function must be a logical flag (true/false). For examples and style guidelines or inspirations, check out the available testers. 
 
+See [Writing a unit tester](#writing-a-unit-tester) to see more detailed instructions on how to write a tester for your module.
+
 ## Module types
 
 Conceptually, there are three types of modules. 
 
 **Core modules** are the ones which take in a video array or eye motion traces or a file path to one of these, perform some processing steps on this input, and return a new output (in the form of a modified video, or processed motion traces). For instance, `BandpassFilter.m` takes in a video and applies a bandpass filter to each frame, and returns another video with these filtered frames. 
 
-**Bypass modules** also take one of the aforementioned inputs, however, they pass the input to the output as is. **Bypass modules** are used to create intermediate or auxiliary parameters or dependencies for subsequent modules in the pipeline. For instance, `FindBlinkFrames.m` module takes in a video, detects bad frames during which video quality drops or there is a blink, passes the input video as is to its first output argument and an array of labels `badFrames` as a field of its second output argument `params`. Therefore, `FindBlinkFrames.m` can be considered as a **Bypass module**. 
+**Bypass modules** also take one of the aforementioned inputs, however, they pass the input to the output as is. **Bypass modules** are used to create intermediate or auxiliary parameters or dependencies for subsequent modules in the pipeline. For instance, `FindBlinkFrames.m` module takes in a video, detects bad frames during which video quality drops or there is a blink, passes the input video as is to its first output argument and an array of labels `badFrames` as a field of its second output argument `params` (or writes `badFrames` to a .mat file if the first input is a full path to a video). Therefore, `FindBlinkFrames.m` can be considered as a **Bypass module**. 
 
-**Hybrid modules** can be considered as a combination of the previous two types. `StripAnalysis.m` module, for instance, takes in a video and returns extracted eye motion traces in its primary output. In addition, it returns same and additional information (e.g., `position`, `timeSec`, `peakValueArray`, etc.) as new fields under `params` structure. 
+**Hybrid modules** can be considered as a combination of the previous two types. `StripAnalysis.m` module, for instance, takes in a video and returns extracted eye motion traces in its primary output. In addition, it returns same and additional information (e.g., `position`, `timeSec`, `peakValueArray`, etc.) as new fields under `params` structure. Another example is `RemoveStimuli.m`, which operates on videos, removes stimuli and returns a modified video array (or file) along with stimulus locations (and some other information) as additional output arguments (or file).
 
 The following table classifies existing ReVAS modules into these different types.
 
@@ -36,7 +54,7 @@ The following table classifies existing ReVAS modules into these different types
 | --- | --- | --- |
 | <ul><li>`TrimVideo.m`</li> <li>`GammaCorrect.m`</li> <li>`BandpassFilter.m`</li> <li>`ReReference.m`</li> <li>`FilterEyePosition.m`</li> <li>`Pixel2Degree.m`</li> <li>`Degree2Pixel.m`</li> </ul> | <ul><li>`FindBlinkFrames.m`</li> <li>`MakeReference.m`</li> <li>`FindSaccadesAndDrifts.m`</li></ul> | <ul><li>`RemoveStimuli.m`</li> <li>`StripAnalysis.m`</li></ul>  |
 
-## A step-by-step guide to adding a new module
+## A step-by-step guide to creating a new module
 
 We want to create a new **Hybrid** module. Let us assume that this module takes in a video, inverts pixel values of each frame (just for the sake of an example), and randomly selects one of its frames and returns that frame and its frame number as additional outputs. If the first input is a path to a video, first output is also a path but to the processed video. In this case, additional outputs are written to a .mat file. If the first input is a 3D video array, the first output is also a 3D array containing the processed video. In this scenario, the randomly selected frame is returned as a field in `params` and its frame number is returned as the third output argument via `varargout`. We will call this new module `DummyModule.m`. Conceptually, it is going to be a **Hybrid module**. 
 
@@ -113,7 +131,7 @@ else
 end
 ```
 
-### Validate parameters & set to defaults if not specified
+### Validate parameters and set defaults 
 
 Next, we need to get `params` fields for this module, their default values and validation functions. We can `ValidateField.m` function to check if values input to the function violate the constraints in any of the fields. If there is a missing field, this function adds that with the corresponding default value.
 
@@ -228,7 +246,7 @@ Available axes objects are given in the table below, numbers refer to the annota
 4. Finally, we choose a keyword for our new module. This keyword will be appended to input file name when saving the output of our module. So choose something short but meaningful. 
 
 
-### Detect ReVAS mode and handle GUI specific settings
+### Handle GUI specific settings
 
 When creating a module for ReVAS, keep in mind that it will be used both with and without GUI. In GUI mode, we use specific user interface elements; axes objects for visualization, text box objects for displaying messages/logs, push/toggle button objects to interrupt processing. A perfect UI design completely separates the GUI from actual processing routines. However, ReVAS is imperfect in the sense that depending on in which mode it operates (as a toolbox or an app with a GUI), it may need additional input. As of 5/11/2020, the only extra input ReVAS modules have to look for are `logBox` and `abort` fields under `params` structure. If a module is called from ReVAS GUI, the `params` structure will have these two fields to enable the module to write to log box (number 10 in the annotated figure above) and to allow user to prematurely end (abort) the processing by pressing a push button. This is handled with the code block below. 
 
@@ -488,7 +506,74 @@ for fr = 1:numberOfFrames
 end % end of video
 ```
 
+Once completed, place your new module under `core pipeline/` folder so that ReVAS recognizes it. 
 
-## Summary
 
-* Each 
+## Writing a unit tester
+
+Now that we have a new module, we need to write a unit tester for it to ensure its functionality. All unit testers are located under `testing/` folder, their name must follow a specific convention: `Testing_<module-name>.m`, should not take any input arguments, and must return true or false. Below you can find the tester for our `DummyModule.m`.
+
+
+```matlab
+function success = Tester_DummyModule
+
+% suppress warnings
+origState = warning;
+warning('off','all');
+success = true;
+
+try
+    %% read in sample video
+
+    % the video resides under /testing folder.
+    inputVideo = FindFile('aoslo.avi');
+
+    %% First test
+    % use default params
+    p = struct; 
+    p.overwrite = true;
+    p.enableVerbosity = true;
+    
+    % test with a video path
+    [outputVideoPath,p] = DummyModule(inputVideo, p); %#ok<*ASGLU>
+    delete(p.matFilePath);
+    
+    %% Second test
+    % test with a video array
+    videoArray = ReadVideoToArray(inputVideo);
+    p.badFrames = false(1,size(videoArray,3));
+    p.badFrames([1 3 5]) = true;
+    outputVideo = DummyModule(videoArray,p);
+    
+    % check if the difference in number of frames between two videos is
+    % exactly equal to length of badFrames
+    assert(size(videoArray,3) - size(outputVideo,3) == sum(p.badFrames));
+
+    %% Third test
+    % check if pixel value inversion works
+    
+    % read in inverted video, delete the file
+    invertedVideoArray = ReadVideoToArray(p.outputVideoPath);
+    delete(p.outputVideoPath);
+    
+    % check if sum of original video and inverted video is all 255
+    assert(sum(sum((videoArray(:,:,2) + invertedVideoArray(:,:,2)) - uint8(255))) == 0);
+    
+catch
+    success = false;
+end
+
+warning(origState);
+```
+
+To summarize what's going on in a typical unit tester:
+1. Suppress warnings and set `success` to true at the beginning.
+2. Run tests.
+ - Use `try`/`catch` for running all tests, if any of them fails, set `success` to false in `catch`.
+ - Separate different tests using `%% ` and specify which scenario each test is for.
+ - Use at least one demo video provided in `demo/` folder to perform your tests.
+3. Restore warnings.
+
+Note that unit testers are for ensuring functionality of a module when ReVAS is used as a toolbox. Writing testers for GUI based apps are far more advanced and not warranted for this project. For testing your module in GUI mode, the best method currently available is simply using ReVAS GUI, creating a new pipeline using New Pipeline Tool, adding your new module to a pipeline, and running it with a demo video. ReVAS GUI automatically handles generating sub-GUIs for adjusting parameters of all available modules. However, in some case, modification of some of the GUI-related functions might be required. If this is the case for your module, please contact one of the maintainers of ReVAS repo (start with [Mehmet](mailto:mnagaoglu@gmail.com)).
+
+
