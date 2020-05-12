@@ -146,7 +146,7 @@ end
 params = ValidateField(params,default,validate,callerStr);
 ```
 
-Of course, this assumes that you defined fields, default values, and validation functions for your new module inside the `GetDefaults.m` function. `GetDefaults.m` is one the two utility functions in ReVAS (the other one is `Filename.m` but we will come to that later) that you need to modify to add/modify a given module. For the `DummyModule.m` example, we added the following case to `GetDefaults.m`.
+Of course, this assumes that you defined fields, default values, and validation functions for your new module inside the `GetDefaults.m` function. `GetDefaults.m` is one of the two utility functions in ReVAS (the other one is `Filename.m` but we will come to that later) that you need to modify to add/modify a given module. For the `DummyModule.m` example, we added the following case to `GetDefaults.m`.
 
 ```matlab
 function [default, validate, before, after, keyword, axesHandles] = GetDefaults(module)
@@ -574,6 +574,6 @@ To summarize what's going on in a typical unit tester:
  - Use at least one demo video provided in `demo/` folder to perform your tests.
 3. Restore warnings.
 
-Note that unit testers are for ensuring functionality of a module when ReVAS is used as a toolbox. Writing testers for GUI based apps are far more advanced and not warranted for this project. For testing your module in GUI mode, the best method currently available is simply using ReVAS GUI, creating a new pipeline using New Pipeline Tool, adding your new module to a pipeline, and running it with a demo video. ReVAS GUI automatically handles generating sub-GUIs for adjusting parameters of all available modules. However, in some case, modification of some of the GUI-related functions might be required. If this is the case for your module, please contact one of the maintainers of ReVAS repo (start with [Mehmet](mailto:mnagaoglu@gmail.com)).
+Note that unit testers are for ensuring functionality of a module when ReVAS is used as a toolbox. Writing testers for GUI based apps are far more advanced and not warranted for this project. For testing your module in GUI mode, the best method currently available is simply using ReVAS GUI, creating a new pipeline using New Pipeline Tool, adding your new module to a pipeline, and running it with a demo video. ReVAS GUI automatically handles generating sub-GUIs for adjusting parameters of all available modules. However, in some cases, modification of some of the GUI-related functions might be required. If this is the case for your module, please contact one of the maintainers of ReVAS repo (start with [Mehmet](mailto:mnagaoglu@gmail.com)).
 
 
