@@ -20,7 +20,7 @@ See the [[GUI Overview]] and [[Workflow]] pages for more information about using
 Follow this option if you want to contribute back features/improvements to our code base, or if you want to use git to track your own changes.
 1. Go to the [ReVAS repository GitHub page](https://github.com/lowvisionresearch/ReVAS) and ["Fork"](https://help.github.com/en/articles/about-forks) the repository to your own GitHub account.
 2. Looking at your repository now (yourusername/ReVAS NOT lowvisionresearch/ReVAS), press the green "Clone or download" button, select the text, open your terminal, and type `git clone ` followed by the pasted text.
-3. If you are new to git, the data structures course at Berkeley has [an excellent reference](https://sp19.datastructur.es/materials/guides/using-git.html) that explains how to use it. Standard practice is to make a commit with a descriptive message for every functional change you make.
+3. If you are new to git, the data structures course at Berkeley has [an excellent reference](https://cs61bl.org/su19/guides/using-git) that explains how to use it. Standard practice is to make a commit with a descriptive message for every functional change you make.
 4. If you want to contribute your pushed commits back to the main lowvisionresearch/ReVAS repository, you can make a pull request, which is a request to merge your code back in. Your request will have to be approved before it takes effect, and edits may be requested before approval. Please make sure (a) you follow the [[Module Guidelines]] when creating a new module, (b) when you run `RunTesters.m` after your edits, all tests pass.
 
 ## Mex File Compilation
